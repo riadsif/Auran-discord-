@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071323">
+  <title>Auran kingdom | المملكة السماوية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#f9f5e9;--muted:#c5d2df;--gold:#e5bd70;--line:rgba(229,189,112,.29)}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{width:100%;margin:0;color:var(--ink);font-family:Tajawal,sans-serif}
+    .app-shell{width:100%;min-height:100%;overflow:hidden;position:relative;background:radial-gradient(ellipse at 83% 8%,#1a3b68 0%,transparent 35%),radial-gradient(ellipse at 12% 60%,#10294a 0%,transparent 40%)}
+    .app-shell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#e5bd70 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(#000,transparent 75%)}
+    .glass{background:rgba(12,29,51,.91);border:1px solid var(--line);box-shadow:0 22px 65px #02081499;backdrop-filter:blur(15px)}
+    .topbar{background:rgba(5,16,31,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+    .hero-banner{aspect-ratio:550/233;position:relative;overflow:hidden;background:#08172d}
+    .hero-banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07132388,transparent 38%)}
+    .hero-avatar{border:5px solid #bb914e;box-shadow:0 10px 35px #0009,0 0 30px #daba7244;background:#071323}
+    .action{transition:transform .25s,background .25s,box-shadow .25s}.action:hover{transform:translateY(-3px)}
+    .primary-action{background:#e5bd70;color:#101b2b;box-shadow:0 10px 28px #e5bd7033}.primary-action:hover{background:#f2d394}
+    .secondary-action{background:rgba(229,189,112,.09);color:#f9f5e9;border:1px solid var(--line)}.secondary-action:hover{background:rgba(229,189,112,.19)}
+    .feature-card{transition:transform .3s,border-color .3s}.feature-card:hover{transform:translateY(-5px);border-color:#e5bd70aa}
+    .icon-tile{background:linear-gradient(140deg,#dfb86b44,#28558a66);color:#f2d394}
+    .info-card{background:linear-gradient(145deg,#112c4c,#09192d 74%);border:1px solid #d7ae6880;box-shadow:0 22px 65px #02081488}
+    .info-item{background:#ffffff08;border:1px solid #e5bd7029;border-radius:16px;padding:16px;min-width:0}
+    .info-value{overflow-wrap:anywhere;unicode-bidi:plaintext}
+    .flourish{height:38px;display:flex;align-items:center;justify-content:center;gap:13px;color:#d8ad67;opacity:.85}
+    .flourish::before,.flourish::after{content:"";height:1px;width:min(12%,90px);background:linear-gradient(90deg,transparent,#d8ad67)}
+    .flourish::after{transform:rotate(180deg)}
+    .flourish svg{width:78px;height:30px;animation:flourish-sway 5s ease-in-out infinite;transform-origin:center}
+    .glass,.info-card,.feature-card{position:relative}
+    .glass::before,.info-card::before{content:"";position:absolute;inset:-35%;pointer-events:none;background:radial-gradient(circle,#e5bd7033 0,transparent 38%);opacity:0;transform:translateX(-35%);transition:opacity .6s,transform .8s}
+    .glass:hover::before,.info-card:hover::before{opacity:1;transform:translateX(25%)}
+    @keyframes flourish-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+    @media(max-width:640px){.hero-banner{aspect-ratio:16/9}.hero-avatar{width:88px;height:88px;margin-top:-42px;border-width:4px}.glass{border-radius:22px}.info-card{padding:20px}.action{width:100%}.flourish{height:28px}.flourish svg{width:62px}}
+    .hidden-state[hidden]{display:none!important}
+    @media(prefers-reduced-motion:reduce){.flourish svg{animation:none}.glass::before,.info-card::before{transition:none}.feature-card:hover,.action:hover{transform:none}}
+    :focus-visible{outline:3px solid #f2d394;outline-offset:4px}
+    @media(prefers-reduced-motion:no-preference){.reveal{animation:rise-in .65s both}@keyframes rise-in{from{transform:translateY(12px)}to{transform:translateY(0)}}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+</head>
+<body data-template-id="__page-root" style="background: rgb(7, 19, 35);">
+  <div class="app-shell">
+   <header class="topbar sticky top-0 z-50">
+    <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+     <a href="#top" class="flex items-center gap-3 rounded-lg">
+      <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-300/20 bg-amber-300/10 text-amber-100" aria-hidden="true"><i data-lucide="crown" class="h-5 w-5"></i></span>
+      <span class="canva-text font-bold" dir="ltr" style="color: rgb(249, 245, 233); font-weight: 700; font-style: normal; font-size: 19px;">Auran kingdom</span>
+     </a>
+     <nav class="hidden items-center gap-7 md:flex" aria-label="التنقل الرئيسي">
+      <a class="canva-link transition hover:text-white" href="#top" style="color: rgb(215, 224, 233); font-weight: 400; font-size: 16px;">الرئيسية</a>
+      <a class="canva-link transition hover:text-white" href="#features" style="color: rgb(215, 224, 233); font-weight: 400; font-size: 16px;">المزايا</a>
+      <a class="canva-button join-link action primary-action rounded-xl px-5 py-2.5 font-bold" href="https://discord.gg/qfawHAgbeH" target="_blank" rel="noopener noreferrer" style="background: rgb(229, 189, 112); color: rgb(16, 27, 43); font-weight: 700; font-size: 16px;">انضم الآن</a>
+     </nav>
+     <button id="menu-toggle" class="rounded-xl border border-amber-200/30 p-2.5 text-white md:hidden" type="button" aria-label="فتح القائمة" aria-controls="mobile-menu" aria-expanded="false"><i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i></button>
+    </div>
+    <nav id="mobile-menu" class="hidden flex-col gap-1 border-t border-amber-200/10 px-5 pb-5 pt-3 md:!hidden" aria-label="التنقل على الهاتف" hidden="">
+     <a class="canva-link rounded-lg px-3 py-2.5 hover:bg-amber-200/10" href="#top" style="color: rgb(249, 245, 233); font-weight: 400; font-size: 16px;">الرئيسية</a>
+     <a class="canva-link rounded-lg px-3 py-2.5 hover:bg-amber-200/10" href="#features" style="color: rgb(249, 245, 233); font-weight: 400; font-size: 16px;">المزايا</a>
+     <a class="canva-button join-link action primary-action mt-2 rounded-xl px-4 py-3 text-center font-bold" href="https://discord.gg/qfawHAgbeH" target="_blank" rel="noopener noreferrer" style="background: rgb(229, 189, 112); color: rgb(16, 27, 43); font-weight: 700; font-size: 16px;">انضم الآن</a>
+    </nav>
+   </header>
+   <main id="top" class="relative z-10 flex w-full flex-col">
+    <section class="order-1 mx-auto w-full max-w-6xl px-4 pt-8 sm:px-8 sm:pt-12" aria-labelledby="hero-title">
+     <div class="glass reveal overflow-hidden rounded-[28px] sm:rounded-[36px]">
+      <div class="hero-banner">
+       <img class="canva-image h-full w-full object-cover object-center" loading="lazy" src="https://raw.githubusercontent.com/riadsif/Auran-discord-/main/1795103739601.jpg" alt="بنر أوران المستطيل بأعمدة سماوية مضاءة واسم المملكة باللون الذهبي">
+      </div>
+      <div class="relative px-6 pb-10 sm:px-12 sm:pb-12">
+       <img class="canva-image hero-avatar relative -mt-14 h-28 w-28 rounded-full object-cover sm:-mt-16 sm:h-32 sm:w-32" loading="lazy" src="https://raw.githubusercontent.com/riadsif/Auran-discord-/main/1795264197438.jpg" alt="أفتار المملكة المربع بتاج ذهبي وزخارف زهرية ذهبية">
+       <div class="mt-6 flex flex-wrap items-center gap-3">
+        <span class="canva-tag inline-flex rounded-full border border-amber-300/25 px-4 py-1.5 font-bold" style="background: rgba(229, 189, 112, 0.11); color: rgb(242, 211, 148); font-weight: 700; font-size: 16px;">✦ مجتمع نشط</span>
+        <span class="canva-text" style="color: rgb(242, 211, 148); font-weight: 400; font-size: 16px;">مساحتك العربية على Discord</span>
+       </div>
+       <h1 id="hero-title" class="canva-text mt-5 font-extrabold leading-tight" dir="ltr" style="color: rgb(249, 245, 233); font-weight: 800; font-size: 32px;">Auran kingdom</h1>
+       <p class="canva-text mt-4 max-w-3xl leading-8" style="color: rgb(197, 210, 223); font-weight: 400; font-size: 16px; line-height: 1.75;">اوران - المملكة السيادية هو مجتمع سيادي ذو طابع ملكي رصين، اسس ليكون ملتقى للسيادة والوطنية، و نخبة يتقاطع فيه الابداع و المعرفة في بيئة راقية ترتقي بجودة الحوار ونوعية النقاش</p>
+       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a class="canva-button join-link action primary-action inline-flex items-center justify-center rounded-2xl px-7 py-3.5 font-bold" href="https://discord.gg/qfawHAgbeH" target="_blank" rel="noopener noreferrer" style="background: rgb(229, 189, 112); color: rgb(16, 27, 43); font-weight: 700; font-size: 16px;">انضم إلى السيرفر</a>
+        <a class="canva-button action secondary-action inline-flex items-center justify-center rounded-2xl px-7 py-3.5 font-bold" href="#features" style="background: rgba(229, 189, 112, 0.09); color: rgb(249, 245, 233); font-weight: 700; font-size: 16px;">تعرّف على المجتمع</a>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="order-3 mx-auto w-full max-w-6xl px-4 pt-8 sm:px-8" aria-labelledby="kingdom-title">
+     <div class="flourish" aria-hidden="true">
+      <svg viewBox="0 0 100 36" fill="none" stroke="currentColor" stroke-width="1.4">
+       <path d="M50 29C36 28 29 19 31 10c8 1 13 6 19 19Zm0 0c14-1 21-10 19-19-8 1-13 6-19 19ZM50 30V7M50 18c-8-2-10-7-9-12 6 1 9 5 9 12Zm0 0c8-2 10-7 9-12-6 1-9 5-9 12ZM13 29c13-6 24-5 37 1 13-6 24-7 37-1"></path><path d="M22 22l3-5 3 5-3 3-3-3Zm53 0 3-5 3 5-3 3-3-3Z"></path>
+      </svg>
+     </div>
+     <div class="canva-card info-card relative mt-5 overflow-hidden rounded-[28px] p-6 sm:p-10" style="background: linear-gradient(145deg, rgb(17, 44, 76), rgb(9, 25, 45));">
+      <div class="relative z-10">
+       <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+         <span class="canva-text font-bold" style="color: rgb(229, 189, 112); font-weight: 700; font-size: 16px;">من قلب المملكة</span>
+         <h2 id="kingdom-title" class="canva-text mt-2 font-extrabold" style="color: rgb(249, 245, 233); font-weight: 800; font-size: 24px;">معلومات المملكة</h2>
+         <p class="canva-text mt-2" style="color: rgb(197, 210, 223); font-weight: 400; font-size: 16px;">بيانات عامة مباشرة من أداة Discord، بحسب ما يتيحه المصدر.</p>
+        </div>
+        <button id="refresh-widget" type="button" class="action secondary-action rounded-xl px-5 py-2.5 font-bold"><span class="canva-text" style="color: rgb(249, 245, 233); font-weight: 700; font-size: 16px;">تحديث المعلومات</span></button>
+       </div>
+       <p id="widget-status" class="mt-6 rounded-xl border border-amber-300/20 bg-amber-300/10 px-4 py-3" role="status" aria-live="polite">جارٍ تحميل معلومات المملكة…</p>
+       <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="info-item">
+         <p class="canva-text mb-2 font-bold" style="color: rgb(229, 189, 112); font-weight: 700; font-size: 16px;">اسم السيرفر</p>
+         <p id="widget-name" class="info-value">جارٍ التحميل…</p>
+        </div>
+        <div class="info-item">
+         <p class="canva-text mb-2 font-bold" style="color: rgb(229, 189, 112); font-weight: 700; font-size: 16px;">معرّف السيرفر</p>
+         <p class="info-value" dir="ltr">1337795737798578198</p>
+        </div>
+        <div class="info-item">
+         <p class="canva-text mb-2 font-bold" style="color: rgb(229, 189, 112); font-weight: 700; font-size: 16px;">المالك</p>
+         <p class="info-value" dir="ltr">@sayrouh</p>
+        </div>
+        <div class="info-item">
+         <p class="canva-text mb-2 font-bold" style="color: rgb(229, 189, 112); font-weight: 700; font-size: 16px;">الأعضاء المتصلون</p>
+         <p id="widget-online" class="info-value">جارٍ التحميل…</p>
+        </div>
+        <div class="info-item">
+         <p class="canva-text mb-2 font-bold" style="color: rgb(229, 189, 112); font-weight: 700; font-size: 16px;">تاريخ التأسيس</p>
+         <p class="canva-text info-value" style="color: rgb(249, 245, 233); font-weight: 400; font-size: 16px;">غير متاح من المصدر</p>
+        </div>
+        <div class="info-item sm:col-span-2 lg:col-span-3">
+         <p class="canva-text mb-2 font-bold" style="color: rgb(229, 189, 112); font-weight: 700; font-size: 16px;">رابط الدعوة من المصدر</p>
+         <a id="widget-invite" class="info-value hidden-state text-amber-200 underline underline-offset-4 hover:text-white" target="_blank" rel="noopener noreferrer" hidden=""></a>
+         <p id="invite-unavailable" class="info-value">جارٍ التحميل…</p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="flourish mt-7" aria-hidden="true">
+      <svg viewBox="0 0 100 36" fill="none" stroke="currentColor" stroke-width="1.4">
+       <path d="M50 29C36 28 29 19 31 10c8 1 13 6 19 19Zm0 0c14-1 21-10 19-19-8 1-13 6-19 19ZM50 30V7M50 18c-8-2-10-7-9-12 6 1 9 5 9 12Zm0 0c8-2 10-7 9-12-6 1-9 5-9 12ZM13 29c13-6 24-5 37 1 13-6 24-7 37-1"></path>
+      </svg>
+     </div>
+    </section>
+    <section id="features" class="order-2 mx-auto w-full max-w-6xl px-4 pb-12 pt-10 sm:px-8 sm:pb-14 sm:pt-12" aria-labelledby="features-title">
+     <div class="mb-9">
+      <span class="canva-text font-bold" style="color: rgb(229, 189, 112); font-weight: 700; font-size: 16px;">لماذا تنضم إلينا؟</span>
+      <h2 id="features-title" class="canva-text mt-3 font-extrabold" style="color: rgb(249, 245, 233); font-weight: 800; font-size: 24px;">مجتمع صُمّم ليجمعنا</h2>
+      <p class="canva-text mt-3" style="color: rgb(197, 210, 223); font-weight: 400; font-size: 16px;">تجارب تجعل كل زيارة فرصة لشيء جديد.</p>
+     </div>
+     <div class="grid gap-4 md:grid-cols-3">
+      <article class="canva-card glass feature-card reveal rounded-3xl p-7" style="background: rgba(12, 29, 51, 0.91);">
+       <div class="icon-tile mb-6 flex h-12 w-12 items-center justify-center rounded-2xl">
+        <i data-lucide="calendar-days" class="h-6 w-6" aria-hidden="true"></i>
+       </div>
+       <h3 class="canva-text font-bold" style="color: rgb(249, 245, 233); font-weight: 700; font-size: 19px;">فعاليات يومية</h3>
+       <p class="canva-text mt-3 leading-7" style="color: rgb(197, 210, 223); font-weight: 400; font-size: 16px;">شارك في اللقاءات والتحديات والفعاليات التي تضفي على يومك تجربة جديدة.</p>
+      </article>
+      <article class="canva-card glass feature-card reveal rounded-3xl p-7" style="background: rgba(12, 29, 51, 0.91);">
+       <div class="icon-tile mb-6 flex h-12 w-12 items-center justify-center rounded-2xl">
+        <i data-lucide="heart-handshake" class="h-6 w-6" aria-hidden="true"></i>
+       </div>
+       <h3 class="canva-text font-bold" style="color: rgb(249, 245, 233); font-weight: 700; font-size: 19px;">مجتمع ودود</h3>
+       <p class="canva-text mt-3 leading-7" style="color: rgb(197, 210, 223); font-weight: 400; font-size: 16px;">مساحة راقية للتعارف وتبادل الأفكار مع أشخاص يشاركونك اهتماماتك.</p>
+      </article>
+      <article class="canva-card glass feature-card reveal rounded-3xl p-7" style="background: rgba(12, 29, 51, 0.91);">
+       <div class="icon-tile mb-6 flex h-12 w-12 items-center justify-center rounded-2xl">
+        <i data-lucide="messages-square" class="h-6 w-6" aria-hidden="true"></i>
+       </div>
+       <h3 class="canva-text font-bold" style="color: rgb(249, 245, 233); font-weight: 700; font-size: 19px;">الانمي &amp; المانجا</h3>
+       <p class="canva-text mt-3 leading-7" style="color: rgb(197, 210, 223); font-weight: 400; font-size: 16px;">مجتمع مهتم بمتابعة احدث اخبار المانجا والانمي لمختلف الفئات من شونين و ايسيكاي...</p>
+      </article>
+     </div>
+    </section>
+    <section class="order-5 mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8" aria-labelledby="closing-title">
+     <div class="canva-banner relative overflow-hidden rounded-[28px] border border-amber-300/20 px-7 py-12 text-center sm:px-12 sm:py-16" style="background: linear-gradient(135deg, rgb(23, 59, 101), rgb(9, 25, 45));">
+      <h2 id="closing-title" class="canva-text font-extrabold" style="color: rgb(249, 245, 233); font-weight: 800; font-size: 24px;">مكانك بيننا</h2>
+      <p class="canva-text mx-auto mt-3 max-w-xl leading-7" style="color: rgb(215, 224, 233); font-weight: 400; font-size: 16px;">ابدأ حديثاً جديداً، واكتشف مجتمعاً يرحّب بك.</p>
+      <a class="canva-button join-link action primary-action mt-7 inline-flex items-center justify-center rounded-2xl px-8 py-3.5 font-bold" href="https://discord.gg/qfawHAgbeH" target="_blank" rel="noopener noreferrer" style="background: rgb(229, 189, 112); color: rgb(16, 27, 43); font-weight: 700; font-size: 16px;">انضم إلى السيرفر</a>
+     </div>
+    </section>
+   </main>
+   <footer class="relative z-10 border-t border-amber-200/10">
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
+     <div>
+      <p class="canva-text font-bold" dir="ltr" style="color: rgb(249, 245, 233); font-weight: 700; font-size: 16px;">Auran kingdom</p>
+      <p class="canva-text mt-1" style="color: rgb(184, 200, 218); font-weight: 400; font-size: 16px;">نراك داخل السيرفر</p>
+     </div>
+     <nav class="flex flex-wrap gap-6" aria-label="روابط التواصل">
+      <a class="canva-link transition hover:text-white" href="https://discord.gg/qfawHAgbeH" target="_blank" rel="noopener noreferrer" style="color: rgb(197, 210, 223); font-weight: 400; font-size: 16px;">Discord</a>
+      <a class="canva-link transition hover:text-white" href="https://x.com/" target="_blank" rel="noopener noreferrer" style="color: rgb(197, 210, 223); font-weight: 400; font-size: 16px;">X</a>
+      <a class="canva-link transition hover:text-white" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" style="color: rgb(197, 210, 223); font-weight: 400; font-size: 16px;">YouTube</a>
+     </nav>
+    </div>
+   </footer>
+  </div>
+  <script>
+  const WIDGET_URL = 'https://discord.com/api/guilds/1337795737798578198/widget.json';
+  const pageLinks = {
+    discordInvite: 'https://discord.gg/qfawHAgbeH',
+    x: 'https://x.com/',
+    youtube: 'https://www.youtube.com/'
+  };
+  document.querySelectorAll('.join-link').forEach(link => { link.href = pageLinks.discordInvite; });
+  document.querySelector('footer nav a[href*="discord.gg"]').href = pageLinks.discordInvite;
+  document.querySelector('footer nav a[href*="x.com"]').href = pageLinks.x;
+  document.querySelector('footer nav a[href*="youtube.com"]').href = pageLinks.youtube;
+
+  const menuButton = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  function closeMenu() {
+    mobileMenu.hidden = true;
+    mobileMenu.classList.add('hidden');
+    mobileMenu.classList.remove('flex');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'فتح القائمة');
+  }
+  menuButton.addEventListener('click', () => {
+    if (!mobileMenu.hidden) { closeMenu(); return; }
+    mobileMenu.hidden = false;
+    mobileMenu.classList.remove('hidden');
+    mobileMenu.classList.add('flex');
+    menuButton.setAttribute('aria-expanded', 'true');
+    menuButton.setAttribute('aria-label', 'إغلاق القائمة');
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !mobileMenu.hidden) { closeMenu(); menuButton.focus(); }
+  });
+
+  const statusEl = document.getElementById('widget-status');
+  const ref
