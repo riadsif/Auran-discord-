@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071323">
+<meta property="og:title" content="Auran kingdom | المملكة السماوية">
+<meta property="og:description" content="مجتمع سيادي عربي على Discord — إحصائيات، شهادات عضوية، وشراكات.">
+<meta property="og:image" content="https://raw.githubusercontent.com/riadsif/Auran-discord-/main/1795103739601.jpg">
+<title>Auran kingdom | المملكة السماوية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--ink:#f9f5e9;--muted:#c5d2df;--gold:#e5bd70;--line:rgba(229,189,112,.29)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{width:100%;margin:0;color:var(--ink);font-family:Tajawal,sans-serif;background:#071323}
+.app-shell{width:100%;min-height:100vh;overflow:hidden;position:relative;background:radial-gradient(ellipse at 83% 8%,#1a3b68 0%,transparent 35%),radial-gradient(ellipse at 12% 60%,#10294a 0%,transparent 40%)}
+.app-shell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#e5bd70 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(#000,transparent 75%)}
+.glass{background:rgba(12,29,51,.91);border:1px solid var(--line);box-shadow:0 22px 65px #02081499;backdrop-filter:blur(15px)}
+.topbar{background:rgba(5,16,31,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.hero-banner{aspect-ratio:550/233;position:relative;overflow:hidden;background:#08172d}
+.hero-banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07132388,transparent 38%)}
+.hero-avatar{border:5px solid #bb914e;box-shadow:0 10px 35px #0009,0 0 30px #daba7244;background:#071323}
+.action{transition:transform .25s,background .25s,box-shadow .25s}.action:hover{transform:translateY(-3px)}
+.primary-action{background:#e5bd70;color:#101b2b;box-shadow:0 10px 28px #e5bd7033}.primary-action:hover{background:#f2d394}
+.secondary-action{background:rgba(229,189,112,.09);color:#f9f5e9;border:1px solid var(--line)}.secondary-action:hover{background:rgba(229,189,112,.19)}
+.feature-card{transition:transform .3s,border-color .3s}.feature-card:hover{transform:translateY(-5px);border-color:#e5bd70aa}
+.icon-tile{background:linear-gradient(140deg,#dfb86b44,#28558a66);color:#f2d394}
+.info-card{background:linear-gradient(145deg,#112c4c,#09192d 74%);border:1px solid #d7ae6880;box-shadow:0 22px 65px #02081488}
+.flourish{height:38px;display:flex;align-items:center;justify-content:center;gap:13px;color:#d8ad67;opacity:.85}
+.flourish::before,.flourish::after{content:"";height:1px;width:min(12%,90px);background:linear-gradient(90deg,transparent,#d8ad67)}
+.flourish::after{transform:rotate(180deg)}
+.flourish svg{width:78px;height:30px;animation:flourish-sway 5s ease-in-out infinite}
+@keyframes flourish-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(max-width:640px){.hero-banner{aspect-ratio:16/9}.hero-avatar{width:88px;height:88px;margin-top:-42px;border-width:4px}.glass{border-radius:22px}.action{width:100%}.flourish{height:28px}.flourish svg{width:62px}}
+.stat-tile{background:#ffffff08;border:1px solid #e5bd7029;border-radius:16px;padding:20px;text-align:center}
+.stat-number{font-size:36px;font-weight:800;color:#f2d394;line-height:1.1}
+.stat-label{color:#c5d2df;font-size:14px;margin-top:6px}
+.chart-wrap{position:relative;height:340px}
+.view[hidden]{display:none!important}
+.nav-active{color:#f2d394!important}
+.honor-card{background:rgba(12,29,51,.91);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.honor-card:hover{transform:translateY(-4px);border-color:#e5bd70aa}
+.honor-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #bb914e;background:#071323}
+.status-dot{position:absolute;bottom:0;left:0;width:16px;height:16px;border-radius:50%;border:2px solid #071323}
+.status-online{background:#8ce99a}.status-idle{background:#fcc419}.status-dnd{background:#ff8787}.status-offline{background:#868e96}
+.featured-honor{background:linear-gradient(145deg,rgba(229,189,112,.13),rgba(9,25,45,.9));border:1px solid #d7ae6880;position:relative;overflow:hidden}
+.featured-honor::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,#e5bd7022 0,transparent 40%);pointer-events:none}
+.featured-avatar{width:140px;height:140px;border-radius:50%;object-fit:cover;border:5px solid #bb914e;box-shadow:0 10px 40px #0009,0 0 40px #daba7255;background:#071323;position:relative;z-index:1}
+.featured-crown{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 3px 6px #000);z-index:2}
+.rating-stars{display:inline-flex;gap:3px;direction:ltr}
+.rating-stars .star{font-size:26px;color:#3a4a5c;line-height:1}
+.rating-stars .star.filled{color:#e5bd70;text-shadow:0 0 8px rgba(229,189,112,.5)}
+.tag-gold{display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,rgba(229,189,112,.25),rgba(229,189,112,.1));border:1px solid #e5bd70aa;color:#f2d394;font-size:13px;font-weight:700;margin:3px}
+.partner-card{background:linear-gradient(145deg,#112c4c,#09192d 74%);border:1px solid #d7ae6880;transition:transform .3s,border-color .3s;display:block;text-decoration:none}
+.partner-card:hover{transform:translateY(-4px);border-color:#e5bd70aa}
+.modal-overlay{position:fixed;inset:0;background:rgba(4,10,20,.85);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal-overlay[hidden]{display:none!important}
+.survey-btn{width:100%;text-align:right;padding:16px 20px;border-radius:14px;border:1px solid #e5bd704d;background:#ffffff08;color:#f9f5e9;font-weight:600;font-size:16px;transition:.2s;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:Tajawal,sans-serif}
+.survey-btn:hover{background:rgba(229,189,112,.15);border-color:#e5bd70aa;transform:translateX(-4px)}
+.form-input{width:100%;padding:11px 14px;border-radius:12px;background:rgba(4,10,20,.55);border:1px solid #e5bd7033;color:#f9f5e9;font-family:Tajawal,sans-serif;font-size:15px;box-sizing:border-box}
+.form-input:focus{outline:none;border-color:#e5bd70;box-shadow:0 0 0 3px rgba(229,189,112,.15)}
+.form-label{display:block;margin-bottom:6px;color:#f2d394;font-weight:600;font-size:14px}
+#card-preview-wrap{background:rgba(4,10,20,.55);border-radius:16px;padding:16px;text-align:center}
+#card-preview{max-width:100%;height:auto;border-radius:12px;box-shadow:0 10px 40px #0008}
+.owner-only[hidden]{display:none!important}
+#owner-btn{position:fixed;bottom:20px;left:20px;z-index:90;background:rgba(5,16,31,.96);border:1px solid var(--line);color:#c5d2df;padding:10px 16px;border-radius:12px;cursor:pointer;font-family:Tajawal,sans-serif;font-size:13px;backdrop-filter:blur(10px);box-shadow:0 8px 24px #0009}
+#owner-btn:hover{color:#f2d394;border-color:#e5bd70aa}
+.owner-banner{background:linear-gradient(90deg,rgba(229,189,112,.2),rgba(229,189,112,.05));border:1px solid #e5bd70;color:#f2d394;padding:10px 16px;border-radius:12px;margin:16px auto 0;max-width:1200px;font-size:14px;text-align:center}
+.json-out{width:100%;padding:12px;border-radius:12px;background:rgba(4,10,20,.7);border:1px solid #e5bd7033;color:#8ce99a;font-family:monospace;font-size:11px;margin-top:10px;box-sizing:border-box;display:none}
+.json-out.show{display:block}
+:focus-visible{outline:3px solid #f2d394;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.flourish svg{animation:none}.action:hover,.honor-card:hover,.partner-card:hover,.survey-btn:hover,.feature-card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <button id="owner-btn" onclick="toggleOwner()">🔐 دخول المالك</button>
+
+  <div id="owner-banner" class="owner-only" hidden>
+    <div style="padding:0 16px;">
+      <div class="owner-banner">👑 <strong>وضع المالك مُفعّل</strong></div>
+    </div>
+  </div>
+
+  <header class="topbar sticky top-0 z-50">
+    <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <a href="#home" class="flex items-center gap-3 rounded-lg" style="text-decoration:none;">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-300/20 bg-amber-300/10 text-amber-100"><i data-lucide="crown" class="h-5 w-5"></i></span>
+        <span class="font-bold" dir="ltr" style="color:#f9f5e9; font-weight:700; font-size:19px;">Auran kingdom</span>
+      </a>
+      <nav class="hidden items-center gap-5 md:flex">
+        <a class="nav-link" href="#home" style="color:#d7e0e9; font-size:16px; text-decoration:none;">الرئيسية</a>
+        <a class="nav-link" href="#stats" style="color:#d7e0e9; font-size:16px; text-decoration:none;">الإحصائيات</a>
+        <a class="nav-link" href="#community" style="color:#d7e0e9; font-size:16px; text-decoration:none;">المجتمع</a>
+        <a class="nav-link" href="#partners" style="color:#d7e0e9; font-size:16px; text-decoration:none;">الشركاء</a>
+        <button class="join-link action primary-action rounded-xl px-5 py-2.5 font-bold" style="background:#e5bd70; color:#101b2b; font-weight:700; font-size:16px; border:none; cursor:pointer; font-family:Tajawal,sans-serif;">انضم الآن</button>
+      </nav>
+      <button id="menu-toggle" class="rounded-xl border border-amber-200/30 p-2.5 text-white md:hidden" type="button" aria-label="فتح القائمة"><i data-lucide="menu" class="h-5 w-5"></i></button>
+    </div>
+    <nav id="mobile-menu" class="hidden flex-col gap-1 border-t border-amber-200/10 px-5 pb-5 pt-3 md:!hidden" hidden="">
+      <a class="nav-link rounded-lg px-3 py-2.5" href="#home" style="color:#f9f5e9; font-size:16px; text-decoration:none;">الرئيسية</a>
+      <a class="nav-link rounded-lg px-3 py-2.5" href="#stats" style="color:#f9f5e9; font-size:16px; text-decoration:none;">الإحصائيات</a>
+      <a class="nav-link rounded-lg px-3 py-2.5" href="#community" style="color:#f9f5e9; font-size:16px; text-decoration:none;">المجتمع</a>
+      <a class="nav-link rounded-lg px-3 py-2.5" href="#partners" style="color:#f9f5e9; font-size:16px; text-decoration:none;">الشركاء</a>
+      <button class="join-link action primary-action mt-2 rounded-xl px-4 py-3 font-bold" style="background:#e5bd70; color:#101b2b; font-weight:700; font-size:16px; border:none; cursor:pointer; font-family:Tajawal,sans-serif;">انضم الآن</button>
+    </nav>
+  </header>
+
+  <main class="relative z-10 flex w-full flex-col">
+
+    <section class="view" data-view="home">
+      <div class="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-8 sm:pt-12">
+        <div class="glass overflow-hidden rounded-[28px] sm:rounded-[36px]">
+          <div class="hero-banner"><img class="h-full w-full object-cover object-center" loading="lazy" src="https://raw.githubusercontent.com/riadsif/Auran-discord-/main/1795103739601.jpg" alt="بنر"></div>
+          <div class="relative px-6 pb-10 sm:px-12 sm:pb-12">
+            <img class="hero-avatar relative -mt-14 h-28 w-28 rounded-full object-cover sm:-mt-16 sm:h-32 sm:w-32" loading="lazy" src="https://raw.githubusercontent.com/riadsif/Auran-discord-/main/1795264197438.jpg" alt="أفتار">
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <span class="inline-flex rounded-full border border-amber-300/25 px-4 py-1.5 font-bold" style="background:rgba(229,189,112,.11); color:#f2d394; font-weight:700; font-size:16px;">✦ مجتمع نشط</span>
+              <span style="color:#f2d394; font-size:16px;">مساحتك العربية على Discord</span>
+            </div>
+            <h1 class="mt-5 font-extrabold leading-tight" dir="ltr" style="color:#f9f5e9; font-weight:800; font-size:32px;">Auran kingdom</h1>
+            <p class="mt-4 max-w-3xl leading-8" style="color:#c5d2df; font-size:16px; line-height:1.75;">اوران - المملكة السيادية هو مجتمع سيادي ذو طابع ملكي رصين، اسس ليكون ملتقى للسيادة والوطنية، و نخبة يتقاطع فيه الابداع و المعرفة في بيئة راقية ترتقي بجودة الحوار ونوعية النقاش</p>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button class="join-link action primary-action inline-flex items-center justify-center rounded-2xl px-7 py-3.5 font-bold" style="background:#e5bd70; color:#101b2b; font-weight:700; font-size:16px; border:none; cursor:pointer; font-family:Tajawal,sans-serif;">انضم إلى السيرفر</button>
+              <a class="action secondary-action inline-flex items-center justify-center rounded-2xl px-7 py-3.5 font-bold" href="#stats" style="background:rgba(229,189,112,.09); color:#f9f5e9; font-weight:700; font-size:16px; text-decoration:none;">تعرّف على المجتمع</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section class="mx-auto w-full max-w-6xl px-4 pb-12 pt-10 sm:px-8 sm:pb-14 sm:pt-12">
+        <div class="mb-9">
+          <span class="font-bold" style="color:#e5bd70; font-size:16px;">لماذا تنضم إلينا؟</span>
+          <h2 class="mt-3 font-extrabold" style="color:#f9f5e9; font-weight:800; font-size:24px;">مجتمع صُمّم ليجمعنا</h2>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          <article class="glass feature-card rounded-3xl p-7">
+            <div class="icon-tile mb-6 flex h-12 w-12 items-center justify-center rounded-2xl"><i data-lucide="calendar-days" class="h-6 w-6"></i></div>
+            <h3 class="font-bold" style="color:#f9f5e9; font-size:19px;">فعاليات يومية</h3>
+            <p class="mt-3 leading-7" style="color:#c5d2df; font-size:16px;">شارك في اللقاءات والتحديات والفعاليات التي تضفي على يومك تجربة جديدة.</p>
+          </article>
+          <article class="glass feature-card rounded-3xl p-7">
+            <div class="icon-tile mb-6 flex h-12 w-12 items-center justify-center rounded-2xl"><i data-lucide="heart-handshake" class="h-6 w-6"></i></div>
+            <h3 class="font-bold" style="color:#f9f5e9; font-size:19px;">مجتمع ودود</h3>
+            <p class="mt-3 leading-7" style="color:#c5d2df; font-size:16px;">مساحة راقية للتعارف وتبادل الأفكار مع أشخاص يشاركونك اهتماماتك.</p>
+          </article>
+          <article class="glass feature-card rounded-3xl p-7">
+            <div class="icon-tile mb-6 flex h-12 w-12 items-center justify-center rounded-2xl"><i data-lucide="messages-square" class="h-6 w-6"></i></div>
+            <h3 class="font-bold" style="color:#f9f5e9; font-size:19px;">الانمي &amp; المانجا</h3>
+            <p class="mt-3 leading-7" style="color:#c5d2df; font-size:16px;">مجتمع مهتم بمتابعة احدث اخبار المانجا والانمي لمختلف الفئات.</p>
+          </article>
+        </div>
+      </section>
+      <section class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8">
+        <div class="relative overflow-hidden rounded-[28px] border border-amber-300/20 px-7 py-12 text-center sm:px-12 sm:py-16" style="background:linear-gradient(135deg,rgb(23,59,101),rgb(9,25,45));">
+          <h2 class="font-extrabold" style="color:#f9f5e9; font-weight:800; font-size:24px;">مكانك بيننا</h2>
+          <p class="mx-auto mt-3 max-w-xl leading-7" style="color:#d7e0e9; font-size:16px;">ابدأ حديثاً جديداً، واكتشف مجتمعاً يرحّب بك.</p>
+          <button class="join-link action primary-action mt-7 inline-flex items-center justify-center rounded-2xl px-8 py-3.5 font-bold" style="background:#e5bd70; color:#101b2b; font-weight:700; font-size:16px; border:none; cursor:pointer; font-family:Tajawal,sans-serif;">انضم إلى السيرفر</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" data-view="stats" hidden>
+      <div class="mx-auto w-full max-w-6xl px-4 pt-10 pb-20 sm:px-8">
+        <div class="text-center mb-10">
+          <span class="font-bold" style="color:#e5bd70; font-size:16px;">لوحة المملكة</span>
+          <h1 class="mt-3 font-extrabold" style="color:#f9f5e9; font-size:32px;">إحصائيات المجتمع</h1>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3 mb-8">
+          <div class="stat-tile"><div id="stat-name" class="stat-number" style="font-size:22px;">—</div><div class="stat-label">اسم السيرفر</div></div>
+          <div class="stat-tile"><div id="stat-online" class="stat-number">—</div><div class="stat-label">المتصلون الآن</div></div>
+          <div class="stat-tile"><div id="stat-status" class="stat-number" style="font-size:18px;">—</div><div class="stat-label">حالة المصدر</div></div>
+        </div>
+        <div class="info-card rounded-[28px] p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-extrabold" style="color:#f9f5e9; font-size:22px;">منحنى الحضور</h2>
+              <p class="mt-1" style="color:#c5d2df; font-size:14px;">عدد المتصلين المسجَّل تلقائياً كل 6 ساعات.</p>
+            </div>
+            <button id="refresh-stats" class="action secondary-action rounded-xl px-5 py-2.5 font-bold">تحديث</button>
+          </div>
+          <div class="chart-wrap"><canvas id="chart"></canvas></div>
+          <p id="chart-empty" class="text-center mt-4 hidden" style="color:#c5d2df; font-size:14px;">لا توجد بيانات تاريخية بعد.</p>
+        </div>
+        <div class="mt-10 mb-4 text-center">
+          <h2 class="mt-4 font-extrabold" style="color:#f9f5e9; font-size:24px;">المملكة بالأرقام</h2>
+        </div>
+        <div id="numbers-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+        <div id="numbers-editor" class="owner-only mt-8 info-card rounded-[28px] p-6 sm:p-8" hidden>
+          <h3 class="font-extrabold mb-4" style="color:#f9f5e9; font-size:18px;">تعديل الأرقام (للمالك)</h3>
+          <form id="numbers-form" class="grid gap-3 sm:grid-cols-2">
+            <div><label class="form-label">الأعضاء الكلي</label><input class="form-input" type="number" id="num-members" min="0"></div>
+            <div><label class="form-label">الرسائل المرسلة</label><input class="form-input" type="number" id="num-messages" min="0"></div>
+            <div><label class="form-label">الفعاليات المنظمة</label><input class="form-input" type="number" id="num-events" min="0"></div>
+            <div><label class="form-label">سنوات النشاط</label><input class="form-input" type="number" id="num-years" min="0"></div>
+            <div class="sm:col-span-2"><button type="submit" class="action primary-action rounded-xl px-6 py-3 font-bold" style="background:#e5bd70; color:#101b2b; font-weight:700;">📋 نسخ JSON</button></div>
+            <p id="numbers-msg" class="sm:col-span-2 text-sm" style="color:#f2d394;"></p>
+            <textarea id="numbers-json" class="json-out sm:col-span-2" rows="6" readonly dir="ltr"></textarea>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="community" hidden>
+      <div class="mx-auto w-full max-w-6xl px-4 pt-10 pb-20 sm:px-8">
+        <div class="text-center mb-8">
+          <span class="font-bold" style="color:#e5bd70; font-size:16px;">أهل المملكة</span>
+          <h1 class="mt-3 font-extrabold" style="color:#f9f5e9; font-size:32px;">لوحة الشرف</h1>
+        </div>
+        <div id="featured-wrap"></div>
+        <div id="awards-wrap" class="mt-10"></div>
+        <div class="mt-10">
+          <h2 class="font-bold mb-4" style="color:#f2d394; font-size:18px;">حاضرون الآن</h2>
+          <div id="honor-online" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"><p class="col-span-full text-center py-6" style="color:#c5d2df; font-size:14px;">جارٍ التحميل…</p></div>
+        </div>
+
+        <div id="honor-editor" class="owner-only mt-12 info-card rounded-[28px] p-6 sm:p-8" hidden>
+          <h2 class="font-extrabold mb-5" style="color:#f9f5e9; font-size:20px;">إدارة لوحة الشرف (للمالك)</h2>
+          <form id="honor-form" class="grid gap-4 md:grid-cols-2">
+            <div class="md:col-span-2">
+              <label class="form-label">صورة العضو (رابط أو ملف)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input class="form-input" type="url" id="h-avatar-url" placeholder="https://...">
+                <input class="form-input" type="file" id="h-avatar-file" accept="image/*">
+              </div>
+            </div>
+            <div><label class="form-label">اسم المستخدم</label><input class="form-input" type="text" id="h-username" required dir="ltr"></div>
+            <div><label class="form-label">المكانة</label>
+              <select class="form-input" id="h-position">
+                <option value="owner">👑 المالك</option>
+                <option value="admin">🛡️ إداري</option>
+                <option value="mod">⚔️ مشرف</option>
+                <option value="member">⭐ عضو مميز</option>
+              </select>
+            </div>
+            <div><label class="form-label">التقييم (من 10)</label>
+              <div class="flex items-center gap-3">
+                <input type="range" id="h-rating" min="1" max="10" value="8" style="flex:1;">
+                <span id="h-rating-val" style="color:#f2d394; font-weight:700; font-size:18px;">8</span>
+              </div>
+            </div>
+            <div><label class="form-label">الوسوم الذهبية (فواصل)</label><input class="form-input" type="text" id="h-tags" placeholder="المؤسس, الملهم"></div>
+            <div class="md:col-span-2"><label class="form-label">الوصف</label><textarea class="form-input" id="h-desc" rows="3"></textarea></div>
+            <div class="md:col-span-2 flex flex-wrap gap-3">
+              <button type="submit" class="action primary-action rounded-xl px-6 py-3 font-bold" style="background:#e5bd70; color:#101b2b; font-weight:700;">📋 نسخ JSON</button>
+              <button type="button" id="clear-featured-btn" class="action secondary-action rounded-xl px-6 py-3 font-bold" style="color:#ff8787; border-color:#ff878766;">مسح العضو المميز</button>
+            </div>
+            <p id="honor-msg" class="md:col-span-2 text-sm" style="color:#f2d394;"></p>
+            <textarea id="honor-json" class="json-out md:col-span-2" rows="8" readonly dir="ltr"></textarea>
+          </form>
+        </div>
+
+        <div class="mt-12 info-card rounded-[28px] p-6 sm:p-8">
+          <h2 class="font-extrabold mb-5" style="color:#f9f5e9; font-size:22px;">بطاقة العضوية الرقمية</h2>
+          <div class="grid gap-6 md:grid-cols-2">
+            <form id="card-form" class="flex flex-col gap-4">
+              <div><label class="form-label">صورة الأفتار</label><input class="form-input" type="file" id="card-avatar" accept="image/*" required></div>
+              <div><label class="form-label">اسم المستخدم</label><input class="form-input" type="text" id="card-username" required dir="ltr"></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="form-label">تاريخ الانضمام</label><input class="form-input" type="date" id="card-join-date" required></div>
+                <div><label class="form-label">الرتبة</label><input class="form-input" type="text" id="card-rank"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="form-label">الحالة</label>
+                  <select class="form-input" id="card-status">
+                    <option value="online">متصل</option>
+                    <option value="idle">خامل</option>
+                    <option value="dnd">مشغول</option>
+                    <option value="offline">غير متصل</option>
+                  </select>
+                </div>
+                <div><label class="form-label">المكانة</label>
+                  <select class="form-input" id="card-position">
+                    <option value="member">عضو</option>
+                    <option value="mod">مشرف</option>
+                    <option value="admin">إداري</option>
+                    <option value="owner">المالك</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="action primary-action rounded-2xl px-6 py-3 font-bold" style="background:#e5bd70; color:#101b2b; font-weight:700; font-size:16px;">⬇ توليد وتنزيل البطاقة</button>
+              <p id="card-msg" class="text-sm" style="color:#f2d394;"></p>
+            </form>
+            <div id="card-preview-wrap">
+              <p id="card-empty" style="color:#c5d2df; font-size:14px;">ستظهر معاينة البطاقة هنا.</p>
+              <img id="card-preview" alt="معاينة" hidden>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="partners" hidden>
+      <div class="mx-auto w-full max-w-6xl px-4 pt-10 pb-20 sm:px-8">
+        <div class="text-center mb-10">
+          <span class="font-bold" style="color:#e5bd70; font-size:16px;">حلفاء المملكة</span>
+          <h1 class="mt-3 font-extrabold" style="color:#f9f5e9; font-size:32px;">الشراكات</h1>
+        </div>
+        <div id="partners-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+        <p id="partners-empty" class="text-center py-12" style="color:#c5d2df; font-size:15px;">لا توجد شراكات معروضة حالياً.</p>
+
+        <div id="partner-builder" class="owner-only mt-12 info-card rounded-[28px] p-6 sm:p-8" hidden>
+          <h2 class="font-extrabold mb-5" style="color:#f9f5e9; font-size:20px;">إضافة شريك (للمالك)</h2>
+          <form id="partner-form" class="grid gap-4 md:grid-cols-2">
+            <div><label class="form-label">اسم السيرفر</label><input class="form-input" type="text" id="p-name" required></div>
+            <div><label class="form-label">رابط الدعوة</label><input class="form-input" type="url" id="p-invite" required></div>
+            <div class="md:col-span-2"><label class="form-label">الوصف</label><textarea class="form-input" id="p-desc" rows="2" required></textarea></div>
+            <div class="md:col-span-2"><label class="form-label">صورة السيرفر</label><input class="form-input" type="file" id="p-icon" accept="image/*" required></div>
+            <div class="md:col-span-2 flex flex-wrap gap-3">
+              <button type="submit" class="action primary-action rounded-xl px-6 py-3 font-bold" style="background:#e5bd70; color:#101b2b; font-weight:700;">📋 إضافة ونسخ JSON</button>
+              <button type="button" id="clear-pending-btn" class="action secondary-action rounded-xl px-6 py-3 font-bold" style="color:#ff8787; border-color:#ff878766;" hidden>🗑️ مسح المعلّقة</button>
+            </div>
+            <p id="partner-msg" class="md:col-span-2 text-sm" style="color:#f2d394;"></p>
+            <textarea id="partner-json" class="json-out md:col-span-2" rows="10" readonly dir="ltr"></textarea>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-amber-200/10">
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="font-bold" dir="ltr" style="color:#f9f5e9; font-size:16px;">Auran kingdom</p>
+        <p class="mt-1" style="color:#b8c8da; font-size:16px;">نراك داخل السيرفر</p>
+      </div>
+      <nav class="flex flex-wrap gap-6">
+        <a class="transition hover:text-white" href="https://discord.gg/qfawHAgbeH" target="_blank" rel="noopener noreferrer" style="color:#c5d2df; font-size:16px; text-decoration:none;">Discord</a>
+        <a class="transition hover:text-white" href="https://x.com/" target="_blank" rel="noopener noreferrer" style="color:#c5d2df; font-size:16px; text-decoration:none;">X</a>
+        <a class="transition hover:text-white" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" style="color:#c5d2df; font-size:16px; text-decoration:none;">YouTube</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<div id="survey-modal" class="modal-overlay" hidden>
+  <div class="glass rounded-[24px] p-7 sm:p-9 w-full max-w-md">
+    <div class="text-center mb-6">
+      <div style="font-size:36px;">👑</div>
+      <h3 class="font-extrabold" style="color:#f9f5e9; font-size:22px;">مرحباً بك في المملكة</h3>
+      <p class="mt-2" style="color:#c5d2df; font-size:15px;">ما الذي جذبك إلينا؟</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      <button class="survey-btn" data-survey="anime" type="button"><span style="font-size:22px;">🎌</span> الأنمي والمانجا</button>
+      <button class="survey-btn" data-survey="community" type="button"><span style="font-size:22px;">🤝</span> الكوميونتي</button>
+      <button class="survey-btn" data-survey="events" type="button"><span style="font-size:22px;">🎉</span> الفعاليات</button>
+      <button class="survey-btn" data-survey="other" type="button"><span style="font-size:22px;">✨</span> شيء آخر</button>
+    </div>
+    <button id="survey-skip" type="button" style="margin-top:20px; width:100%; color:#c5d2df; background:none; border:none; cursor:pointer; text-decoration:underline; font-family:Tajawal,sans-serif;">تخطّي والدخول مباشرة</button>
+  </div>
+</div>
+
+<div id="owner-modal" class="modal-overlay" hidden>
+  <div class="glass rounded-[24px] p-7 w-full max-w-md">
+    <h3 class="font-extrabold mb-4" style="color:#f9f5e9; font-size:20px;">🔐 دخول المالك</h3>
+    <input type="password" id="owner-pass" class="form-input" placeholder="كلمة المرور" style="margin-bottom:12px;">
+    <div style="display:flex; gap:8px;">
+      <button id="owner-modal-ok" class="action primary-action rounded-xl px-6 py-3 font-bold" style="flex:1; background:#e5bd70; color:#101b2b; font-weight:700; border:none; cursor:pointer; font-family:Tajawal,sans-serif;">دخول</button>
+      <button id="owner-modal-cancel" class="action secondary-action rounded-xl px-6 py-3 font-bold" style="flex:1; background:rgba(229,189,112,.09); color:#f9f5e9; border:1px solid var(--line); cursor:pointer; font-family:Tajawal,sans-serif;">إلغاء</button>
+    </div>
+    <p id="owner-modal-msg" style="color:#ff8787; font-size:14px; margin-top:12px; min-height:20px;"></p>
+  </div>
+</div>
+
+<script>
+const safeStorage = {
+  _mem: {},
+  get(k) { try { return localStorage.getItem(k); } catch { return this._mem[k] || null; } },
+  set(k, v) { this._mem[k] = v; try { localStorage.setItem(k, v); } catch {} },
+  remove(k) { delete this._mem[k]; try { localStorage.removeItem(k); } catch {} }
+};
+
+const OWNER_PASSWORD = 'haminos';
+const REPO_OWNER = 'riadsif';
+const REPO_NAME = 'Auran-discord-';
+const REPO_BRANCH = 'main';
+const WIDGET_URL = 'https://discord.com/api/guilds/1337795737798578198/widget.json';
+const SURVEY_INVITES = { anime: 'https://discord.gg/qfawHAgbeH', community: 'https://discord.gg/qfawHAgbeH', events: 'https://discord.gg/qfawHAgbeH', other: 'https://discord.gg/qfawHAgbeH' };
+const MAIN_INVITE = 'https://discord.gg/qfawHAgbeH';
+const editUrl = (p) => `https://github.com/${REPO_OWNER}/${REPO_NAME}/edit/${REPO_BRANCH}/${p}`;
+const isOwner = () => safeStorage.get('auran_owner') === 'yes';
+
+const fetchJSON = async (url, fb = null) => {
+  try { const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return fb; return await r.json(); }
+  catch { return fb; }
+};
+const fmt = n => Number.isFinite(n) ? new Intl.NumberFormat('ar').format(n) : '—';
+const statusLabel = s => ({ online:'متصل', idle:'خامل', dnd:'مشغول', offline:'غير متصل' }[s] || 'غير متصل');
+
+function fileToDataURL(f) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); }); }
+function loadImage(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+async function compressImage(file, maxSize = 240, quality = 0.78) {
+  const img = await loadImage(await fileToDataURL(file));
+  const c = document.createElement('canvas');
+  const s = Math.min(1, maxSize / Math.max(img.width, img.height));
+  c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', quality);
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta); return ok;
+    } catch { return false; }
+  }
+}
+function showJson(id, json) {
+  const ta = document.getElementById(id); if (!ta) return;
+  ta.value = json; ta.classList.add('show');
+}
+
+function updateOwnerUI() {
+  const btn = document.getElementById('owner-btn');
+  const banner = document.getElementById('owner-banner');
+  if (isOwner()) { btn.textContent = '🚪 خروج المالك'; banner.hidden = false; }
+  else { btn.textContent = '🔐 دخول المالك'; banner.hidden = true; }
+}
+
+function toggleOwner() {
+  if (isOwner()) {
+    safeStorage.remove('auran_owner');
+    updateOwnerUI();
+    reloadCurrentView();
+    return;
+  }
+  document.getElementById('owner-modal').hidden = false;
+  document.getElementById('owner-pass').value = '';
+  document.getElementById('owner-modal-msg').textContent = '';
+  setTimeout(() => document.getElementById('owner-pass').focus(), 100);
+}
+
+function reloadCurrentView() {
+  const hash = location.hash.replace(/^#\/?/, '') || 'home';
+  if (hash === 'stats') loadStats();
+  if (hash === 'community') loadCommunity();
+  if (hash === 'partners') loadPartners();
+}
+
+document.getElementById('owner-modal-cancel').addEventListener('click', () => {
+  document.getElementById('owner-modal').hidden = true;
+});
+document.getElementById('owner-modal-ok').addEventListener('click', () => {
+  const p = document.getElementById('owner-pass').value;
+  if (p === OWNER_PASSWORD) {
+    safeStorage.set('auran_owner', 'yes');
+    document.getElementById('owner-modal').hidden = true;
+    updateOwnerUI();
+    reloadCurrentView();
+  } else {
+    document.getElementById('owner-modal-msg').textContent = '❌ كلمة المرور غير صحيحة';
+  }
+});
+document.getElementById('owner-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('owner-modal-ok').click();
+});
+
+const VIEWS = ['home','stats','community','partners'];
+function router() {
+  let hash = location.hash.replace(/^#\/?/, '') || 'home';
+  if (!VIEWS.includes(hash)) hash = 'home';
+  document.querySelectorAll('[data-view]').forEach(v => { v.hidden = v.dataset.view !== hash; });
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.classList.toggle('nav-active', (a.getAttribute('href') || '').replace('#', '') === hash);
+  });
+  window.scrollTo({ top: 0 });
+  if (hash === 'stats') loadStats();
+  if (hash === 'community') loadCommunity();
+  if (hash === 'partners') loadPartners();
+}
+window.addEventListener('hashchange', router);
+
+const surveyModal = document.getElementById('survey-modal');
+document.querySelectorAll('.join-link').forEach(link => {
+  link.addEventListener('click', e => { e.preventDefault(); surveyModal.hidden = false; });
+});
+document.querySelectorAll('.survey-btn').forEach(btn => {
+  btn.addEventListener('click', () => { window.location.href = SURVEY_INVITES[btn.dataset.survey] || MAIN_INVITE; });
+});
+document.getElementById('survey-skip').addEventListener('click', () => { window.location.href = MAIN_INVITE; });
+
+let chartInstance = null;
+async function ensureChart() {
+  if (window.Chart) return;
+  if (window.__chartPromise) return window.__chartPromise;
+  window.__chartPromise = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
+    s.onload = res; s.onerror = rej; document.head.appendChild(s);
+  });
+  return window.__chartPromise;
+}
+
+async function loadStats() {
+  const statusEl = document.getElementById('stat-status');
+  try {
+    const d = await fetchJSON(WIDGET_URL);
+    if (!d) throw new Error();
+    document.getElementById('stat-name').textContent = d.name || '—';
+    document.getElementById('stat-online').textContent = fmt(d.presence_count);
+    statusEl.textContent = 'متصل'; statusEl.style.color = '#8ce99a';
+  } catch { statusEl.textContent = 'تعذّر'; statusEl.style.color = '#ff8787'; }
+
+  const history = await fetchJSON('history.json', []);
+  const empty = document.getElementById('chart-empty');
+  if (!Array.isArray(history) || !history.length) { empty.classList.remove('hidden'); }
+  else {
+    empty.classList.add('hidden');
+    try {
+      await ensureChart();
+      const ctx = document.getElementById('chart').getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 0, 340);
+      g.addColorStop(0, 'rgba(229,189,112,.45)'); g.addColorStop(1, 'rgba(229,189,112,.02)');
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: { labels: history.map(p => p.date), datasets: [{ label: 'المتصلون', data: history.map(p => p.count), borderColor: '#e5bd70', backgroundColor: g, borderWidth: 2, fill: true }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+    } catch (e) { console.error('Chart failed:', e); }
+  }
+  await loadNumbers(history);
+}
+
+async function loadNumbers(history) {
+  const grid = document.getElementById('numbers-grid');
+  const manual = await fetchJSON('numbers.json', {});
+  const peak = (Array.isArray(history) && history.length) ? Math.max(...history.map(p => p.count)) : null;
+  const avg = (Array.isArray(history) && history.length) ? Math.round(history.reduce((s, p) => s + p.count, 0) / history.length) : null;
+  const days = Array.isArray(history) ? history.length : 0;
+  const tiles = [
+    { label: 'الأعضاء الكلي', value: fmt(manual.totalMembers || 0) },
+    { label: 'الرسائل المرسلة', value: fmt(manual.totalMessages || 0) },
+    { label: 'الفعاليات المنظمة', value: fmt(manual.eventsHosted || 0) },
+    { label: 'سنوات النشاط', value: fmt(manual.yearsActive || 0) },
+    { label: 'ذروة المتصلين', value: peak !== null ? fmt(peak) : '—' },
+    { label: 'متوسط المتصلين', value: avg !== null ? fmt(avg) : '—' },
+    { label: 'أيام المراقبة', value: fmt(days) },
+    { label: 'حالة المملكة', value: 'نشطة' }
+  ];
+  grid.innerHTML = tiles.map(t => `<div class="stat-tile"><div class="stat-number" style="font-size:28px;">${t.value}</div><div class="stat-label">${t.label}</div></div>`).join('');
+  if (isOwner()) {
+    document.getElementById('numbers-editor').hidden = false;
+    document.getElementById('num-members').value = manual.totalMembers || 0;
+    document.getElementById('num-messages').value = manual.totalMessages || 0;
+    document.getElementById('num-events').value = manual.eventsHosted || 0;
+    document.getElementById('num-years').value = manual.yearsActive || 0;
+  }
+}
+document.getElementById('refresh-stats').addEventListener('click', loadStats);
+
+document.getElementById('numbers-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('numbers-msg');
+  const data = {
+    totalMembers: parseInt(document.getElementById('num-members').value, 10) || 0,
+    totalMessages: parseInt(document.getElementById('num-messages').value, 10) || 0,
+    eventsHosted: parseInt(document.getElementById('num-events').value, 10) || 0,
+    yearsActive: parseInt(document.getElementById('num-years').value, 10) || 0
+  };
+  const json = JSON.stringify(data, null, 2);
+  const ok = await copyText(json);
+  showJson('numbers-json', json);
+  if (ok) { msg.innerHTML = `✅ تم النسخ. <a href="${editUrl('numbers.json')}" target="_blank" style="color:#8ce99a; text-decoration:underline;">افتح numbers.json، الصق، احفظ →</a>`; msg.style.color = '#8ce99a'; }
+  else { msg.textContent = '❌ فشل النسخ.'; msg.style.color = '#ff8787'; }
+});
+
+const POSITION_LABEL = { owner: '👑 المالك', admin: '🛡️ إداري', mod: '⚔️ مشرف', member: '⭐ عضو مميز' };
+const POSITION_COLOR = { owner: '#e5bd70', admin: '#8ce99a', mod: '#74c0fc', member: '#c5d2df' };
+
+async function loadCommunity() {
+  const honor = await fetchJSON('honor.json', { featured: null, awards: [] });
+  renderFeatured(honor.featured);
+  renderAwards(honor.awards);
+  await renderOnline();
+  if (isOwner()) {
+    document.getElementById('honor-editor').hidden = false;
+    if (honor.featured) {
+      document.getElementById('h-username').value = honor.featured.username || '';
+      document.getElementById('h-position').value = honor.featured.position || 'member';
+      document.getElementById('h-rating').value = honor.featured.rating || 8;
+      document.getElementById('h-rating-val').textContent = honor.featured.rating || 8;
+      document.getElementById('h-tags').value = (honor.featured.tags || []).join(', ');
+      document.getElementById('h-desc').value = honor.featured.description || '';
+      const av = honor.featured.avatar || '';
+      document.getElementById('h-avatar-url').value = av.startsWith('data:') ? '' : av;
+    }
+  }
+}
+
+function renderFeatured(f) {
+  const wrap = document.getElementById('featured-wrap');
+  if (!f || !f.username) { wrap.innerHTML = ''; return; }
+  const tags = (f.tags || []).map(t => `<span class="tag-gold">${t}</span>`).join('');
+  const stars = Array.from({ length: 10 }, (_, i) => `<span class="star ${i < (f.rating || 0) ? 'filled' : ''}">★</span>`).join('');
+  wrap.innerHTML = `<div class="featured-honor rounded-[28px] p-8 sm:p-12 text-center">
+    <div style="display:inline-block; position:relative; margin-bottom:16px;">
+      <span class="featured-crown">👑</span>
+      <img class="featured-avatar" src="${f.avatar || ''}" alt="">
+    </div>
+    <div><span style="color:${POSITION_COLOR[f.position] || '#c5d2df'}; font-weight:700;">${POSITION_LABEL[f.position] || ''}</span></div>
+    <h2 class="font-extrabold" style="color:#f9f5e9; font-size:26px;" dir="ltr">${f.username}</h2>
+    <div class="rating-stars my-3">${stars}</div>
+    <div class="mb-3">${tags}</div>
+    <p style="color:#c5d2df;">${f.description || ''}</p>
+  </div>`;
+}
+
+function renderAwards(awards) {
+  const wrap = document.getElementById('awards-wrap');
+  if (!Array.isArray(awards) || !awards.length) { wrap.innerHTML = ''; return; }
+  wrap.innerHTML = `<h2 class="font-bold mb-4" style="color:#f2d394;">مكرَّمون سابقاً</h2>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${awards.map(a => `
+      <div class="honor-card rounded-2xl p-5 flex gap-3 items-center">
+        <img class="honor-avatar" src="${a.avatar || ''}" alt="">
+        <div>
+          <div style="color:#f2d394; font-size:13px; font-weight:700;">${a.title || ''}</div>
+          <div style="color:#f9f5e9; font-weight:700;">${a.username || ''}</div>
+          <div style="color:#c5d2df; font-size:13px;">${a.note || ''}</div>
+        </div>
+      </div>`).join('')}</div>`;
+}
+
+async function renderOnline() {
+  const w = await fetchJSON(WIDGET_URL);
+  const wrap = document.getElementById('honor-online');
+  if (w && Array.isArray(w.members) && w.members.length) {
+    wrap.innerHTML = w.members.slice(0, 12).map(m => {
+      const s = m.status || 'offline';
+      return `<div class="honor-card rounded-2xl p-4 flex items-center gap-3">
+        <div style="position:relative;"><img class="honor-avatar" src="${m.avatar_url}" alt=""><span class="status-dot status-${s}"></span></div>
+        <div><div style="color:#f9f5e9; font-weight:700;">${m.username}</div><div style="color:#c5d2df; font-size:13px;">${statusLabel(s)}</div></div>
+      </div>`;
+    }).join('');
+  } else {
+    wrap.innerHTML = '<p class="col-span-full text-center py-6" style="color:#c5d2df; font-size:14px;">لا يوجد متصلون حالياً.</p>';
+  }
+}
+
+document.getElementById('h-rating').addEventListener('input', function() {
+  document.getElementById('h-rating-val').textContent = this.value;
+});
+
+document.getElementById('honor-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('honor-msg');
+  const urlVal = document.getElementById('h-avatar-url').value.trim();
+  const fileInput = document.getElementById('h-avatar-file');
+  const username = document.getElementById('h-username').value.trim();
+  const position = document.getElementById('h-position').value;
+  const rating = parseInt(document.getElementById('h-rating').value, 10);
+  const tags = document.getElementById('h-tags').value.split(',').map(t => t.trim()).filter(Boolean).slice(0, 8);
+  const description = document.getElementById('h-desc').value.trim();
+  if (!username) { msg.textContent = 'اسم المستخدم مطلوب.'; msg.style.color = '#ff8787'; return; }
+  let avatar = urlVal;
+  if (fileInput.files[0]) { msg.textContent = 'جارٍ ضغط الصورة…'; avatar = await compressImage(fileInput.files[0], 240, 0.78); }
+  if (!avatar) { msg.textContent = 'أدخل رابط صورة أو ارفع ملفاً.'; msg.style.color = '#ff8787'; return; }
+  const current = await fetchJSON('honor.json', { featured: null, awards: [] });
+  const awards = Array.isArray(current.awards) ? current.awards.slice() : [];
+  if (current.featured && current.featured.username && current.featured.username !== username) {
+    awards.push({ username: current.featured.username, avatar: current.featured.avatar, title: POSITION_LABEL[current.featured.position] || 'مكرَّم', note: current.featured.description || '' });
+  }
+  const newData = { featured: { username, avatar, position, rating, tags, description }, awards };
+  const json = JSON.stringify(newData, null, 2);
+  const ok = await copyText(json);
+  showJson('honor-json', json);
+  renderFeatured(newData.featured);
+  renderAwards(newData.awards);
+  if (ok) { msg.innerHTML = `✅ تم النسخ. <a href="${editUrl('honor.json')}" target="_blank" style="color:#8ce99a; text-decoration:underline;">افتح honor.json، الصق، احفظ →</a>`; msg.style.color = '#8ce99a'; }
+  else { msg.textContent = '❌ فشل النسخ.'; msg.style.color = '#ff8787'; }
+});
+
+document.getElementById('clear-featured-btn').addEventListener('click', async () => {
+  const cur = await fetchJSON('honor.json', { featured: null, awards: [] });
+  cur.featured = null;
+  const json = JSON.stringify(cur, null, 2);
+  const ok = await copyText(json);
+  showJson('honor-json', json);
+  renderFeatured(null);
+  const msg = document.getElementById('honor-msg');
+  if (ok) { msg.innerHTML = `✅ <a href="${editUrl('honor.json')}" target="_blank" style="color:#8ce99a; text-decoration:underline;">افتح honor.json، الصق، احفظ →</a>`; msg.style.color = '#8ce99a'; }
+  else { msg.textContent = '❌ فشل النسخ.'; msg.style.color = '#ff8787'; }
+});
+
+document.getElementById('card-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('card-msg');
+  const file = document.getElementById('card-avatar').files[0];
+  const username = document.getElementById('card-username').value.trim();
+  const joinDate = document.getElementById('card-join-date').value;
+  const rank = document.getElementById('card-rank').value.trim();
+  const status = document.getElementById('card-status').value;
+  const position = document.getElementById('card-position').value;
+  if (!file || !username || !joinDate) { msg.textContent = 'يرجى رفع الأفتار وإدخال الاسم والتاريخ.'; msg.style.color = '#ff8787'; return; }
+  try {
+    const avatarImg = await loadImage(await fileToDataURL(file));
+    const W = 1200, H = 750;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0a1628'); bg.addColorStop(1, '#1a3b68');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#e5bd70'; ctx.lineWidth = 6; ctx.strokeRect(30, 30, W - 60, H - 60);
+    ctx.font = '54px serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#f2d394'; ctx.fillText('👑', W / 2, 130);
+    const ax = W / 2, ay = 310, ar = 110;
+    ctx.save(); ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+    ctx.drawImage(avatarImg, ax - ar, ay - ar, ar * 2, ar * 2); ctx.restore();
+    ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.strokeStyle = '#bb914e'; ctx.lineWidth = 5; ctx.stroke();
+    const sc = { online: '#8ce99a', idle: '#fcc419', dnd: '#ff8787', offline: '#868e96' };
+    const sx = ax + 78, sy = ay + 78;
+    ctx.beginPath(); ctx.arc(sx, sy, 22, 0, Math.PI * 2); ctx.fillStyle = '#0a1628'; ctx.fill();
+    ctx.beginPath(); ctx.arc(sx, sy, 16, 0, Math.PI * 2); ctx.fillStyle = sc[status]; ctx.fill();
+    ctx.font = '700 52px Tajawal, sans-serif'; ctx.fillStyle = '#f9f5e9'; ctx.textAlign = 'center';
+    ctx.fillText(username, W / 2, 505);
+    if (rank) { ctx.font = '500 24px Tajawal, sans-serif'; ctx.fillStyle = '#f2d394'; ctx.fillText(rank, W / 2, 560); }
+    const posLabels = { owner: '👑 المالك', admin: '🛡️ إداري', mod: '⚔️ مشرف', member: '⭐ عضو' };
+    ctx.font = '500 22px Tajawal, sans-serif'; ctx.fillStyle = '#c5d2df'; ctx.fillText(posLabels[position], W / 2, 625);
+    const d = new Date(joinDate);
+    const dateStr = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+    ctx.font = '400 20px Tajawal, sans-serif'; ctx.fillStyle = '#c5d2df'; ctx.fillText('انضم في ' + dateStr, W / 2, 675);
+    ctx.font = '700 20px Tajawal, sans-serif'; ctx.fillStyle = '#e5bd70'; ctx.fillText('AURAN KINGDOM · MEMBER CARD', W / 2, 715);
+    const dataUrl = c.toDataURL('image/png');
+    const img = document.getElementById('card-preview'); img.src = dataUrl; img.hidden = false;
+    document.getElementById('card-empty').hidden = true;
+    const a = document.createElement('a'); a.href = dataUrl; a.download = `auran-card-${username}.png`; a.click();
+    msg.textContent = '✅ تم توليد البطاقة.'; msg.style.color = '#8ce99a';
+  } catch (err) { console.error('Card error:', err); msg.textContent = '❌ تعذّر التوليد.'; msg.style.color = '#ff8787'; }
+});
+
+let pendingPartners = [];
+try { pendingPartners = JSON.parse(safeStorage.get('auran_pending_partners') || '[]'); } catch { pendingPartners = []; }
+
+function mergePartners(remote, pending) {
+  const seen = new Set((remote || []).map(p => p.invite));
+  const merged = [...(remote || [])];
+  for (const p of pending || []) { if (!seen.has(p.invite)) { merged.push(p); seen.add(p.invite); } }
+  return merged;
+}
+function updatePendingButton() {
+  const btn = document.getElementById('clear-pending-btn');
+  if (btn) btn.hidden = pendingPartners.length === 0;
+}
+
+async function loadPartners() {
+  const remote = await fetchJSON('partnerships.json', []);
+  const all = mergePartners(Array.isArray(remote) ? remote : [], pendingPartners);
+  const grid = document.getElementById('partners-grid');
+  const empty = document.getElementById('partners-empty');
+  if (!all.length) { grid.innerHTML = ''; empty.hidden = false; }
+  else {
+    empty.hidden = true;
+    grid.innerHTML = all.map(p => `
+      <a class="partner-card rounded-2xl p-5" href="${p.invite}" target="_blank" rel="noopener">
+        <div class="flex items-center gap-3 mb-3">
+          ${p.icon ? `<img src="${p.icon}" alt="" style="width:56px; height:56px; border-radius:12px; object-fit:cover; border:2px solid #bb914e;">` : ''}
+          <div><div style="color:#f9f5e9; font-weight:700; font-size:17px;">${p.name}</div><div style="color:#f2d394; font-size:12px;">شريك رسمي</div></div>
+        </div>
+        <p style="color:#c5d2df; font-size:14px;">${p.description}</p>
+      </a>`).join('');
+  }
+  if (isOwner()) document.getElementById('partner-builder').hidden = false;
+  updatePendingButton();
+}
+
+document.getElementById('partner-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('partner-msg');
+  const name = document.getElementById('p-name').value.trim();
+  const invite = document.getElementById('p-invite').value.trim();
+  const description = document.getElementById('p-desc').value.trim();
+  const file = document.getElementById('p-icon').files[0];
+  if (!name || !invite || !description || !file) { msg.textContent = 'جميع الحقول مطلوبة.'; msg.style.color = '#ff8787'; return; }
+  msg.textContent = 'جارٍ ضغط الصورة…';
+  let icon;
+  try { icon = await compressImage(file, 200, 0.75); }
+  catch { msg.textContent = '❌ فشل معالجة الصورة.'; msg.style.color = '#ff8787'; return; }
+  pendingPartners.push({ name, invite, description, icon });
+  safeStorage.set('auran_pending_partners', JSON.stringify(pendingPartners));
+  const remote = await fetchJSON('partnerships.json', []);
+  const merged = mergePartners(Array.isArray(remote) ? remote : [], pendingPartners);
+  const json = JSON.stringify(merged, null, 2);
+  const ok = await copyText(json);
+  showJson('partner-json', json);
+  await loadPartners();
+  if (ok) {
+    msg.innerHTML = `✅ تم النسخ. <a href="${editUrl('partnerships.json')}" target="_blank" style="color:#8ce99a; text-decoration:underline;">افتح partnerships.json، الصق، احفظ →</a>`;
+    msg.style.color = '#8ce99a';
+    document.getElementById('p-name').value = '';
+    document.getElementById('p-invite').value = '';
+    document.getElementById('p-desc').value = '';
+    document.getElementById('p-icon').value = '';
+  } else { msg.textContent = '❌ فشل النسخ.'; msg.style.color = '#ff8787'; }
+});
+
+document.getElementById('clear-pending-btn').addEventListener('click', () => {
+  pendingPartners = [];
+  safeStorage.remove('auran_pending_partners');
+  loadPartners();
+});
+
+document.getElementById('owner-btn').addEventListener('click', toggleOwner);
+
+const menuButton = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+function closeMenu() { mobileMenu.hidden = true; mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex'); }
+menuButton.addEventListener('click', () => {
+  if (!mobileMenu.hidden) { closeMenu(); return; }
+  mobileMenu.hidden = false; mobileMenu.classList.remove('hidden'); mobileMenu.classList.add('flex');
+});
+mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', closeMenu));
+
+try {
+  updateOwnerUI();
+  router();
+} catch (e) {
+  console.error('Init error:', e);
+  document.querySelectorAll('[data-view]').forEach(v => { v.hidden = v.dataset.view !== 'home'; });
+}
+if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
