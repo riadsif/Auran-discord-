@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071323">
+<meta property="og:title" content="Auran kingdom | المملكة السيادية">
+<meta property="og:description" content="مجتمع سيادي عربي على Discord">
+<meta property="og:image" content="https://raw.githubusercontent.com/riadsif/Auran-discord-/main/1795103739601.jpg">
+<title>Auran kingdom | المملكة السيادية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{
+  --ink:#f9f5e9;--muted:#c5d2df;
+  --gold:#e5bd70;--gold-light:#f2d394;
+  --sky:#7fd0e8;--sky-light:#c8e8f8;
+  --line:rgba(229,189,112,.29);
+}
+*{-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{width:100%;margin:0;color:var(--ink);font-family:Tajawal,sans-serif;background:#071323;overflow-x:hidden}
+::selection{background:rgba(229,189,112,.4);color:#fff}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#071323}
+::-webkit-scrollbar-thumb{background:rgba(229,189,112,.3);border-radius:4px}
+
+#progress-bar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,#e5bd70,#f2d394,#7fd0e8);z-index:100;box-shadow:0 0 12px rgba(229,189,112,.8);transition:width .1s}
+
+.light-beams{position:fixed;top:0;right:0;width:100%;height:140vh;pointer-events:none;z-index:0;overflow:hidden}
+.light-beams::before{content:"";position:absolute;top:-30%;right:-10%;width:130vmax;height:130vmax;background:conic-gradient(from 190deg at 80% 25%,transparent 0deg,rgba(127,208,232,.09) 8deg,transparent 18deg,rgba(229,189,112,.06) 26deg,transparent 36deg,rgba(127,208,232,.07) 44deg,transparent 56deg,rgba(229,189,112,.05) 64deg,transparent 74deg);filter:blur(10px);animation:beamSway 18s ease-in-out infinite alternate}
+@keyframes beamSway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+
+#star-field{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(229,189,112,.85) 40%,transparent 100%);animation:twinkle var(--dur,4s) var(--delay,0s) infinite ease-in-out;opacity:var(--op,.5)}
+@keyframes twinkle{0%,100%{opacity:var(--op,.5);transform:scale(1)}50%{opacity:calc(var(--op,.5) * 2.2);transform:scale(1.5)}}
+
+.app-shell{width:100%;min-height:100vh;overflow:hidden;position:relative;z-index:1;background:radial-gradient(ellipse at 83% 8%,#1a3b68 0%,transparent 35%),radial-gradient(ellipse at 12% 60%,#10294a 0%,transparent 40%)}
+.app-shell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#e5bd70 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(#000,transparent 75%)}
+
+/* Onboarding */
+.onboarding{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,10,22,.82);backdrop-filter:blur(10px);animation:fadeIn .5s ease}
+.onboarding[hidden]{display:none!important}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.onboarding-card{max-width:460px;width:100%;background:rgba(12,29,51,.94);border:1px solid var(--line);border-radius:28px;padding:48px 32px 38px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.75),inset 0 1px 0 rgba(229,189,112,.25);position:relative;overflow:hidden;animation:cardIn .55s cubic-bezier(.4,0,.2,1)}
+.onboarding-card[hidden]{display:none!important}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.onboarding-card::before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(229,189,112,.6),transparent)}
+.onboarding-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 0%,rgba(229,189,112,.12) 0%,transparent 55%)}
+.onboarding-emblem{width:96px;height:96px;margin:0 auto 26px;position:relative;z-index:1}
+.onboarding-emblem::before{content:"";position:absolute;inset:-24px;border-radius:50%;background:radial-gradient(circle,rgba(229,189,112,.45),transparent 70%);filter:blur(22px);animation:pulseGlow 2.5s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.95;transform:scale(1.18)}}
+.onboarding-emblem svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(229,189,112,.45))}
+.onboarding-step{font-size:12px;letter-spacing:.32em;color:#e5bd70;font-weight:700;margin-bottom:16px;position:relative;z-index:1}
+.onboarding-title{font-size:26px;font-weight:800;color:#f9f5e9;margin:0 0 14px;letter-spacing:-.02em;position:relative;z-index:1}
+.onboarding-sub{font-size:15.5px;line-height:1.9;color:#c5d2df;margin:0 0 34px;position:relative;z-index:1}
+.onboarding-btn{background:linear-gradient(135deg,#e5bd70,#f2d394);color:#101b2b;border:none;cursor:pointer;font-family:Tajawal,sans-serif;font-weight:700;font-size:15px;padding:14px 44px;border-radius:14px;box-shadow:0 10px 28px rgba(229,189,112,.35);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden;z-index:1}
+.onboarding-btn:hover{transform:translateY(-2px);box-shadow:0 15px 42px rgba(229,189,112,.55),0 0 28px rgba(127,208,232,.3)}
+.onboarding-btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:left .6s}
+.onboarding-btn:hover::before{left:100%}
+
+/* Common */
+.glass{background:rgba(12,29,51,.91);border:1px solid var(--line);box-shadow:0 22px 65px #02081499;backdrop-filter:blur(15px);position:relative}
+.glass::after{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(229,189,112,.5),transparent);pointer-events:none}
+
+.topbar{background:rgba(5,16,31,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);transition:box-shadow .3s,background .3s;z-index:50;position:sticky;top:0}
+.topbar.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.5);background:rgba(5,16,31,.98)}
+
+.brand-emblem{width:26px;height:26px;filter:drop-shadow(0 0 8px rgba(229,189,112,.5))}
+
+.hero-banner{aspect-ratio:550/233;position:relative;overflow:hidden;background:#08172d}
+.hero-banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#071323aa,transparent 50%)}
+
+.hero-avatar-wrap{position:relative;display:inline-block}
+.hero-avatar-wrap::before{content:'';position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle,rgba(229,189,112,.45),transparent 70%);filter:blur(22px);z-index:0;animation:avatar-glow 3s ease-in-out infinite}
+.hero-avatar{position:relative;z-index:1;border:5px solid #bb914e;box-shadow:0 10px 35px #0009,0 0 30px #daba7244,0 0 50px rgba(127,208,232,.15);background:#071323}
+@keyframes avatar-glow{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+
+.action{transition:transform .25s,background .25s,box-shadow .25s}
+.action:hover{transform:translateY(-3px)}
+
+.primary-action{position:relative;overflow:hidden;background:linear-gradient(135deg,#e5bd70,#f2d394);color:#101b2b;box-shadow:0 10px 28px #e5bd7033}
+.primary-action::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transition:left .6s}
+.primary-action:hover::before{left:100%}
+.primary-action:hover{box-shadow:0 15px 40px rgba(229,189,112,.5),0 0 30px rgba(127,208,232,.3);transform:translateY(-3px)}
+
+.secondary-action{background:rgba(229,189,112,.09);color:#f9f5e9;border:1px solid var(--line)}
+.secondary-action:hover{background:rgba(229,189,112,.19);border-color:rgba(127,208,232,.5)}
+
+.feature-card{position:relative;transition:transform .4s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .3s}
+.feature-card::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;background:linear-gradient(135deg,#c8e8f8,#7fd0e8);transform:rotate(45deg);box-shadow:0 0 8px rgba(127,208,232,.85),0 0 0 2px rgba(229,189,112,.4);border-radius:1px;transition:box-shadow .3s}
+.feature-card:hover{transform:translateY(-6px);border-color:#e5bd70aa;box-shadow:0 25px 70px #02081499,0 0 40px rgba(229,189,112,.15),0 0 30px rgba(127,208,232,.12)}
+.feature-card:hover::before{box-shadow:0 0 14px rgba(127,208,232,1),0 0 0 2px rgba(229,189,112,.7)}
+
+.icon-tile{position:relative;background:linear-gradient(140deg,rgba(223,184,107,.3),rgba(40,85,138,.5));color:#f2d394;box-shadow:0 8px 24px rgba(229,189,112,.2);transition:transform .4s,box-shadow .3s}
+.feature-card:hover .icon-tile{transform:scale(1.1) rotate(-5deg);box-shadow:0 12px 32px rgba(229,189,112,.45),0 0 20px rgba(127,208,232,.25)}
+
+.info-card{background:linear-gradient(145deg,#112c4c,#09192d 74%);border:1px solid #d7ae6880;box-shadow:0 22px 65px #02081488;position:relative;overflow:hidden}
+.info-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(229,189,112,.15) 0,transparent 40%);pointer-events:none}
+
+.info-item{position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(229,189,112,.16);border-radius:16px;padding:18px;min-width:0;transition:transform .3s,border-color .3s,box-shadow .3s}
+.info-item:hover{transform:translateY(-3px);border-color:rgba(229,189,112,.5);box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 20px rgba(127,208,232,.1)}
+
+.stat-tile{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(17,44,76,.9),rgba(9,25,45,.8));border:1px solid rgba(229,189,112,.25);border-radius:20px;padding:26px 20px;text-align:center;transition:transform .4s cubic-bezier(.4,0,.2,1),border-color .3s,box-shadow .3s}
+.stat-tile::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(229,189,112,.12),transparent 40%);opacity:0;transition:opacity .4s;pointer-events:none}
+.stat-tile::after{content:"";position:absolute;top:8px;right:50%;width:7px;height:7px;margin-right:-3.5px;background:linear-gradient(135deg,#c8e8f8,#7fd0e8);transform:rotate(45deg);box-shadow:0 0 6px rgba(127,208,232,.8);border-radius:1px;pointer-events:none}
+.stat-tile:hover{transform:translateY(-5px);border-color:rgba(229,189,112,.6);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(229,189,112,.15),0 0 24px rgba(127,208,232,.15)}
+.stat-tile:hover::before{opacity:1}
+.stat-number{font-size:38px;font-weight:800;color:#f2d394;line-height:1.1;letter-spacing:-.02em}
+.stat-label{color:#c5d2df;font-size:13px;margin-top:8px;font-weight:500}
+
+.live-dot{display:inline-block;width:8px;height:8px;background:#8ce99a;border-radius:50%;margin-left:6px;animation:pulse 2s infinite;vertical-align:middle}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(140,233,154,.7)}50%{opacity:.7;box-shadow:0 0 0 8px rgba(140,233,154,0)}}
+
+.chart-wrap{position:relative;height:340px}
+
+.flourish{height:38px;display:flex;align-items:center;justify-content:center;gap:13px;color:#d8ad67;opacity:.85}
+.flourish::before,.flourish::after{content:"";height:1px;width:min(12%,90px);background:linear-gradient(90deg,transparent,#d8ad67)}
+.flourish::after{transform:rotate(180deg)}
+.flourish svg{width:78px;height:30px;animation:flourish-sway 5s ease-in-out infinite;transform-origin:center}
+@keyframes flourish-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+
+h1,h2,h3{letter-spacing:-.02em}
+
+.tag-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(229,189,112,.08);border:1px solid rgba(229,189,112,.3);color:#f2d394;font-size:13px;font-weight:600;transition:all .25s}
+.tag-pill:hover{background:rgba(229,189,112,.15);border-color:rgba(229,189,112,.6);transform:translateY(-2px);box-shadow:0 6px 18px rgba(229,189,112,.15)}
+
+.sparkle{position:absolute;pointer-events:none;z-index:3;color:#f2d394;animation:sparkPulse 3.5s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(242,211,148,.9))}
+@keyframes sparkPulse{0%,100%{opacity:.3;transform:scale(.75) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(10deg)}}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(4,10,20,.85);backdrop-filter:blur(8px);z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .3s ease}
+.modal-overlay[hidden]{display:none!important}
+
+.survey-btn{width:100%;text-align:right;padding:16px 20px;border-radius:14px;border:1px solid #e5bd704d;background:rgba(255,255,255,.03);color:#f9f5e9;font-weight:600;font-size:16px;transition:.25s;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:Tajawal,sans-serif;position:relative;overflow:hidden}
+.survey-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(229,189,112,.2),transparent);transition:left .5s}
+.survey-btn:hover{background:rgba(229,189,112,.15);border-color:#e5bd70aa;transform:translateX(-4px)}
+.survey-btn:hover::before{left:100%}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease-out,transform .6s cubic-bezier(.4,0,.2,1)}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.feature-card.fade-in:nth-child(1),.stat-tile.fade-in:nth-child(1){transition-delay:0s}
+.feature-card.fade-in:nth-child(2),.stat-tile.fade-in:nth-child(2){transition-delay:.12s}
+.feature-card.fade-in:nth-child(3),.stat-tile.fade-in:nth-child(3){transition-delay:.24s}
+.info-item.fade-in:nth-child(1){transition-delay:0s}
+.info-item.fade-in:nth-child(2){transition-delay:.08s}
+.info-item.fade-in:nth-child(3){transition-delay:.16s}
+.info-item.fade-in:nth-child(4){transition-delay:.24s}
+
+.nav-link{position:relative;transition:color .25s}
+.nav-link::after{content:'';position:absolute;bottom:2px;right:12px;left:12px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:right}
+.nav-link:hover::after,.nav-link.nav-active::after{transform:scaleX(1)}
+.nav-active{color:#f2d394!important}
+
+/* ===== Discord markdown rendering ===== */
+.md-content{color:#c5d2df;font-size:15.5px;line-height:1.95}
+.md-content .md-h2{font-size:22px;font-weight:800;color:#f9f5e9;margin:0 0 16px;letter-spacing:-.01em}
+.md-content .md-h3{font-size:20px;font-weight:800;color:#f9f5e9;margin:0 0 14px;letter-spacing:-.01em}
+.md-content .md-h4{font-size:16.5px;font-weight:700;color:#f2d394;margin:20px 0 8px}
+.md-content .md-p{margin:0 0 12px}
+.md-content .md-quote{border-right:3px solid #e5bd70;padding:8px 14px;margin:12px 0;background:rgba(229,189,112,.06);border-radius:6px;color:#d9e2ec;font-size:15px}
+.md-content .md-list{list-style:none;padding:0;margin:10px 0 16px}
+.md-content .md-list li{position:relative;padding:6px 18px 6px 0;line-height:1.8}
+.md-content .md-list li::before{content:"•";position:absolute;right:4px;color:#e5bd70;font-weight:700}
+.md-content strong{color:#f9f5e9;font-weight:700}
+.md-content em{font-style:italic;color:#e5bd70}
+.md-content u{text-decoration:underline;text-decoration-color:rgba(229,189,112,.5)}
+.md-content del{text-decoration:line-through;opacity:.6}
+.md-content code{background:rgba(127,208,232,.12);color:#c8e8f8;padding:2px 7px;border-radius:5px;font-family:monospace;font-size:.9em;direction:ltr;display:inline-block}
+.md-content a{color:#f2d394;text-decoration:underline}
+.channel-mention{display:inline-flex;align-items:center;gap:2px;padding:3px 10px;border-radius:8px;background:rgba(127,208,232,.1);border:1px solid rgba(127,208,232,.28);color:#c8e8f8;font-weight:600;direction:ltr;unicode-bidi:embed;font-size:.92em;white-space:nowrap}
+
+/* ===== Owner floating crown ===== */
+.owner-crown{position:fixed;bottom:24px;left:24px;z-index:80;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#fdf3d0 0%,#e5bd70 50%,#c69a4e 100%);border:2px solid #8a6a2e;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(229,189,112,.55),0 0 30px rgba(229,189,112,.35),inset 0 2px 4px rgba(255,255,255,.5),inset 0 -2px 4px rgba(0,0,0,.15);transition:transform .25s,box-shadow .25s;color:#101b2b}
+.owner-crown:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 15px 40px rgba(229,189,112,.75),0 0 45px rgba(229,189,112,.55),inset 0 2px 4px rgba(255,255,255,.6),inset 0 -2px 4px rgba(0,0,0,.15)}
+.owner-crown::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(229,189,112,.4);animation:crownPulse 2.5s ease-in-out infinite;pointer-events:none}
+@keyframes crownPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.9;transform:scale(1.15)}}
+.owner-crown svg{width:28px;height:28px;position:relative;z-index:1}
+
+.owner-tooltip{position:fixed;bottom:96px;left:24px;z-index:81;background:rgba(12,29,51,.97);border:1px solid var(--gold);border-radius:14px;padding:14px 18px;font-size:14px;color:#f9f5e9;box-shadow:0 15px 45px rgba(0,0,0,.65),inset 0 1px 0 rgba(229,189,112,.25);max-width:260px;line-height:1.7;animation:tooltipIn .3s ease;direction:rtl}
+.owner-tooltip[hidden]{display:none!important}
+@keyframes tooltipIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.owner-tooltip::after{content:"";position:absolute;bottom:-7px;left:28px;width:12px;height:12px;background:rgba(12,29,51,.97);border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg)}
+.owner-tooltip a{color:#f2d394;text-decoration:underline;font-weight:700}
+.owner-tooltip a:hover{color:#fff}
+
+[data-view][hidden],[data-screen][hidden]{display:none!important}
+
+:focus-visible{outline:3px solid #f2d394;outline-offset:4px;border-radius:6px}
+
+@media(max-width:640px){
+  .hero-banner{aspect-ratio:16/9}
+  .hero-avatar-wrap{margin-top:-42px}
+  .hero-avatar{width:88px;height:88px;border-width:4px}
+  .glass{border-radius:22px}
+  .info-card{padding:20px}
+  .action{width:100%}
+  .flourish{height:28px}
+  .flourish svg{width:62px}
+  .stat-number{font-size:30px}
+  .stat-tile{padding:20px 16px}
+  .sparkle{display:none}
+  .onboarding-emblem{width:80px;height:80px}
+  .onboarding-title{font-size:22px}
+  .onboarding-card{padding:40px 24px 30px}
+  .owner-crown{width:48px;height:48px;bottom:18px;left:18px}
+  .owner-crown svg{width:24px;height:24px}
+  .owner-tooltip{bottom:80px;left:18px;max-width:calc(100vw - 36px);font-size:13px;padding:12px 14px}
+  .md-content{font-size:14.5px}
+  .md-content .md-h3{font-size:18px}
+  .md-content .md-h4{font-size:15.5px}
+  .channel-mention{font-size:.86em;padding:2px 8px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .flourish svg,.hero-avatar-wrap::before,.live-dot,.light-beams::before,.star,.sparkle,.onboarding-emblem::before,.owner-crown::before{animation:none}
+  .action:hover,.feature-card:hover,.stat-tile:hover,.info-item:hover,.survey-btn:hover,.tag-pill:hover,.owner-crown:hover{transform:none}
+  .fade-in{opacity:1;transform:none;transition:none}
+  .primary-action::before,.survey-btn::before{display:none}
+  .onboarding-card{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div class="light-beams" aria-hidden="true"></div>
+<div id="star-field" aria-hidden="true"></div>
+
+<!-- Onboarding -->
+<section data-screen="onboarding" class="onboarding" hidden>
+  <div class="onboarding-card" data-card="0">
+    <div class="onboarding-emblem">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGradOnb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d0"/><stop offset=".5" stop-color="#e5bd70"/><stop offset="1" stop-color="#c69a4e"/></linearGradient>
+          <linearGradient id="skyGradOnb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8e8f8"/><stop offset="1" stop-color="#7fd0e8"/></linearGradient>
+        </defs>
+        <path d="M 20,30 C 20,65 35,82 50,82 C 65,82 80,65 80,30 C 72,50 60,62 50,62 C 40,62 28,50 20,30 Z" fill="url(#goldGradOnb)"/>
+        <path d="M 50,6 L 52.2,19 L 65,21.5 L 52.2,24 L 50,37 L 47.8,24 L 35,21.5 L 47.8,19 Z" fill="url(#goldGradOnb)"/>
+        <path d="M 50,13 L 51,20 L 58,21.5 L 51,23 L 50,30 L 49,23 L 42,21.5 L 49,20 Z" fill="#fffbe8" opacity=".7"/>
+        <path d="M 50,80 L 54,90 L 50,100 L 46,90 Z" fill="url(#skyGradOnb)"/>
+        <path d="M 50,80 L 54,90 L 50,100 L 46,90 Z" fill="none" stroke="#e5bd70" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="onboarding-step">١ / ٢</div>
+    <h1 class="onboarding-title">مرحباً بك في بوابة المملكة</h1>
+    <p class="onboarding-sub">شرفٌ لنا مجيئك، وأهلاً بك بين أهلك. خطوةٌ واحدة تفصلك عن دخول رحاب أوران.</p>
+    <button type="button" class="onboarding-btn" onclick="nextCard()">تخطي ←</button>
+  </div>
+
+  <div class="onboarding-card" data-card="1" hidden>
+    <div class="onboarding-emblem">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 20,30 C 20,65 35,82 50,82 C 65,82 80,65 80,30 C 72,50 60,62 50,62 C 40,62 28,50 20,30 Z" fill="url(#goldGradOnb)"/>
+        <path d="M 50,6 L 52.2,19 L 65,21.5 L 52.2,24 L 50,37 L 47.8,24 L 35,21.5 L 47.8,19 Z" fill="url(#goldGradOnb)"/>
+        <path d="M 50,13 L 51,20 L 58,21.5 L 51,23 L 50,30 L 49,23 L 42,21.5 L 49,20 Z" fill="#fffbe8" opacity=".7"/>
+        <path d="M 50,80 L 54,90 L 50,100 L 46,90 Z" fill="url(#skyGradOnb)"/>
+        <path d="M 50,80 L 54,90 L 50,100 L 46,90 Z" fill="none" stroke="#e5bd70" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="onboarding-step">٢ / ٢</div>
+    <h1 class="onboarding-title">عن المملكة</h1>
+    <p class="onboarding-sub">هذا الموقع الإلكتروني يعرّف بمجتمع ديسكورد يُدعى «أوران — المملكة السيادية»، ويجمع كل ما تحتاج معرفته عنه: قوانينه، هيكلته، إحصائياته، وسبل الانضمام إليه.</p>
+    <button type="button" class="onboarding-btn" onclick="completeOnboarding()">ادخل الموقع →</button>
+  </div>
+</section>
+
+<!-- App -->
+<section data-screen="app" hidden>
+<div class="app-shell">
+
+  <header class="topbar" id="topbar">
+    <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <a href="#home" class="flex items-center gap-3" style="text-decoration:none;">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-300/20 bg-amber-300/10">
+          <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs><linearGradient id="goldEmblem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d0"/><stop offset=".5" stop-color="#e5bd70"/><stop offset="1" stop-color="#c69a4e"/></linearGradient></defs>
+            <path d="M 8,12 C 8,28 14,34 20,34 C 26,34 32,28 32,12 C 29,22 25,28 20,28 C 15,28 11,22 8,12 Z" fill="url(#goldEmblem)"/>
+            <path d="M 20,4 L 21.5,10 L 27,11.5 L 21.5,13 L 20,19 L 18.5,13 L 13,11.5 L 18.5,10 Z" fill="url(#goldEmblem)"/>
+            <path d="M 20,32 L 22,36 L 20,40 L 18,36 Z" fill="#7fd0e8"/>
+          </svg>
+        </span>
+        <span class="font-bold" dir="ltr" style="color:#f9f5e9; font-weight:700; font-size:19px;">Auran kingdom</span>
+      </a>
+      <nav class="hidden items-center gap-1 md:flex">
+        <a class="nav-link action" href="#home" style="color:#d7e0e9; font-size:15px; text-decoration:none; padding:10px 14px;">الرئيسية</a>
+        <a class="nav-link action" href="#guide" style="color:#d7e0e9; font-size:15px; text-decoration:none; padding:10px 14px;">دليل السيرفر</a>
+        <a class="nav-link action" href="#stats" style="color:#d7e0e9; font-size:15px; text-decoration:none; padding:10px 14px;">الإحصائيات</a>
+        <button class="join-link action primary-action rounded-xl px-5 py-2.5 font-bold" style="color:#101b2b; font-weight:700; font-size:15px; border:none; cursor:pointer; font-family:Tajawal,sans-serif; margin-right:8px;">انضم الآن</button>
+      </nav>
+      <button id="menu-toggle" class="rounded-xl border border-amber-200/30 p-2.5 text-white md:hidden" type="button" aria-label="فتح القائمة"><i data-lucide="menu" class="h-5 w-5"></i></button>
+    </div>
+    <nav id="mobile-menu" class="hidden flex-col gap-1 border-t border-amber-200/10 px-5 pb-5 pt-3 md:!hidden" hidden="">
+      <a href="#home" style="color:#f9f5e9; font-size:16px; text-decoration:none; padding:12px 14px; border-radius:10px;">الرئيسية</a>
+      <a href="#guide" style="color:#f9f5e9; font-size:16px; text-decoration:none; padding:12px 14px; border-radius:10px;">دليل السيرفر</a>
+      <a href="#stats" style="color:#f9f5e9; font-size:16px; text-decoration:none; padding:12px 14px; border-radius:10px;">الإحصائيات</a>
+      <button class="join-link action primary-action mt-2 rounded-xl px-4 py-3 font-bold" style="color:#101b2b; font-weight:700; font-size:16px; border:none; cursor:pointer; font-family:Tajawal,sans-serif;">انضم الآن</button>
+    </nav>
+  </header>
+
+  <main class="relative z-10 flex w-full flex-col">
+
+    <!-- HOME -->
+    <div data-view="home">
+      <div class="mx-auto w-full max-w-6xl px-4 pt-10 sm:px-8 sm:pt-16">
+        <div class="glass fade-in overflow-hidden rounded-[28px] sm:rounded-[36px]">
+          <div class="hero-banner"><img class="h-full w-full object-cover object-center" loading="lazy" src="https://raw.githubusercontent.com/riadsif/Auran-discord-/main/1795103739601.jpg" alt="بنر أوران"></div>
+          <div class="relative px-6 pb-12 sm:px-14 sm:pb-14">
+            <svg class="sparkle" style="top:40px; right:30%; width:18px; height:18px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"/></svg>
+            <svg class="sparkle" style="top:90px; left:22%; width:14px; height:14px; animation-delay:1.2s;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z"/></svg>
+            <div class="hero-avatar-wrap -mt-16 sm:-mt-20">
+              <img class="hero-avatar h-28 w-28 rounded-full object-cover sm:h-36 sm:w-36" loading="lazy" src="https://raw.githubusercontent.com/riadsif/Auran-discord-/main/1795264197438.jpg" alt="أفتار">
+            </div>
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <span class="inline-flex rounded-full border border-amber-300/25 px-4 py-1.5 font-bold" style="background:rgba(229,189,112,.11); color:#f2d394; font-weight:700; font-size:14px; letter-spacing:.03em;">✦ مجتمع نشط</span>
+              <span style="color:#f2d394; font-size:15px; font-weight:500;">مساحتك العربية على Discord</span>
+            </div>
+            <h1 class="mt-6 font-extrabold leading-tight" dir="ltr" style="color:#f9f5e9; font-weight:800; font-size:38px; letter-spacing:-.03em;">Auran kingdom</h1>
+            <p class="mt-5 max-w-3xl leading-9" style="color:#c5d2df; font-size:17px; line-height:1.8;">اوران - المملكة السيادية هو مجتمع سيادي ذو طابع ملكي رصين، اسس ليكون ملتقى للسيادة والوطنية، و نخبة يتقاطع فيه الابداع و المعرفة في بيئة راقية ترتقي بجودة الحوار ونوعية النقاش</p>
+
+            <div class="mt-7 flex flex-wrap gap-2">
+              <span class="tag-pill">🎌 الأنمي</span>
+              <span class="tag-pill">🤝 الكوميونتي</span>
+              <span class="tag-pill">🎭 الرول بلاي</span>
+              <span class="tag-pill">🎮 الألعاب</span>
+              <span class="tag-pill">📚 المانجا / المانهوا</span>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button class="join-link action primary-action inline-flex items-center justify-center rounded-2xl px-8 py-4 font-bold" style="color:#101b2b; font-weight:700; font-size:16px; border:none; cursor:pointer; font-family:Tajawal,sans-serif;">
+                <i data-lucide="door-open" class="h-5 w-5 ml-2"></i>
+                انضم إلى السيرفر
+              </button>
+              <a class="action secondary-action inline-flex items-center justify-center rounded-2xl px-8 py-4 font-bold" href="#guide" style="color:#f9f5e9; font-weight:700; font-size:16px; text-decoration:none;">
+                <i data-lucide="book-open" class="h-5 w-5 ml-2"></i>
+                دليل السيرفر
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="mx-auto w-full max-w-6xl px-4 pb-20 pt-14 sm:px-8 sm:pt-20">
+        <div class="mb-10">
+          <span class="font-bold" style="color:#e5bd70; font-size:14px; letter-spacing:.08em;">لماذا تنضم إلينا؟</span>
+          <h2 class="mt-3 font-extrabold" style="color:#f9f5e9; font-weight:800; font-size:28px;">مجتمع صُمّم ليجمعنا</h2>
+          <p class="mt-2" style="color:#c5d2df; font-size:15px;">تجارب تجعل كل زيارة فرصة لشيء جديد.</p>
+        </div>
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="glass feature-card fade-in rounded-3xl p-8">
+            <div class="icon-tile mb-6 flex h-14 w-14 items-center justify-center rounded-2xl"><i data-lucide="calendar-days" class="h-7 w-7"></i></div>
+            <h3 class="font-bold" style="color:#f9f5e9; font-size:19px;">فعاليات يومية</h3>
+            <p class="mt-3 leading-8" style="color:#c5d2df; font-size:15px;">شارك في اللقاءات والتحديات والفعاليات التي تضفي على يومك تجربة جديدة.</p>
+          </article>
+          <article class="glass feature-card fade-in rounded-3xl p-8">
+            <div class="icon-tile mb-6 flex h-14 w-14 items-center justify-center rounded-2xl"><i data-lucide="heart-handshake" class="h-7 w-7"></i></div>
+            <h3 class="font-bold" style="color:#f9f5e9; font-size:19px;">مجتمع ودود</h3>
+            <p class="mt-3 leading-8" style="color:#c5d2df; font-size:15px;">مساحة راقية للتعارف وتبادل الأفكار مع أشخاص يشاركونك اهتماماتك.</p>
+          </article>
+          <article class="glass feature-card fade-in rounded-3xl p-8">
+            <div class="icon-tile mb-6 flex h-14 w-14 items-center justify-center rounded-2xl"><i data-lucide="messages-square" class="h-7 w-7"></i></div>
+            <h3 class="font-bold" style="color:#f9f5e9; font-size:19px;">الانمي &amp; المانجا</h3>
+            <p class="mt-3 leading-8" style="color:#c5d2df; font-size:15px;">مجتمع مهتم بمتابعة احدث اخبار المانجا والانمي لمختلف الفئات.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- GUIDE -->
+    <div data-view="guide" hidden>
+      <div class="mx-auto w-full max-w-4xl px-4 pt-10 pb-20 sm:px-8">
+        <div class="text-center mb-10">
+          <div class="flourish" aria-hidden="true"><svg viewBox="0 0 100 36" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M50 29C36 28 29 19 31 10c8 1 13 6 19 19Zm0 0c14-1 21-10 19-19-8 1-13 6-19 19ZM50 30V7M50 18c-8-2-10-7-9-12 6 1 9 5 9 12Zm0 0c8-2 10-7 9-12-6 1-9 5-9 12ZM13 29c13-6 24-5 37 1 13-6 24-7 37-1"></path></svg></div>
+          <span class="font-bold block mt-5" style="color:#e5bd70; font-size:14px; letter-spacing:.08em;">معلومات المملكة</span>
+          <h1 class="mt-3 font-extrabold" style="color:#f9f5e9; font-size:32px;">دليل السيرفر</h1>
+          <p class="mx-auto mt-3 max-w-2xl leading-8" style="color:#c5d2df; font-size:15px;">كل ما تحتاج معرفته عن المملكة، قوانينها، وهيكلتها.</p>
+        </div>
+
+        <div class="grid gap-5">
+          <article class="glass rounded-3xl p-7 sm:p-10">
+            <div class="md-content" id="rules-content"></div>
+          </article>
+          <article class="glass rounded-3xl p-7 sm:p-10">
+            <div class="md-content" id="rooms-content"></div>
+          </article>
+          <article class="glass rounded-3xl p-7 sm:p-10">
+            <div class="md-content" id="partners-content"></div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div data-view="stats" hidden>
+      <div class="mx-auto w-full max-w-6xl px-4 pt-10 pb-20 sm:px-8">
+        <div class="text-center mb-10">
+          <div class="flourish" aria-hidden="true"><svg viewBox="0 0 100 36" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M50 29C36 28 29 19 31 10c8 1 13 6 19 19Zm0 0c14-1 21-10 19-19-8 1-13 6-19 19ZM50 30V7M50 18c-8-2-10-7-9-12 6 1 9 5 9 12Zm0 0c8-2 10-7 9-12-6 1-9 5-9 12ZM13 29c13-6 24-5 37 1 13-6 24-7 37-1"></path></svg></div>
+          <span class="font-bold block mt-5" style="color:#e5bd70; font-size:14px; letter-spacing:.08em;">لوحة المملكة</span>
+          <h1 class="mt-3 font-extrabold" style="color:#f9f5e9; font-size:32px;">إحصائيات المجتمع</h1>
+          <p class="mx-auto mt-3 max-w-2xl leading-8" style="color:#c5d2df; font-size:15px;">أرقام حيّة مباشرة من Discord.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-3 mb-8">
+          <div class="stat-tile fade-in"><div id="stat-name" class="stat-number" style="font-size:22px;">—</div><div class="stat-label">اسم السيرفر</div></div>
+          <div class="stat-tile fade-in"><div id="stat-online" class="stat-number">—</div><div class="stat-label"><span class="live-dot"></span>المتصلون الآن</div></div>
+          <div class="stat-tile fade-in"><div id="stat-status" class="stat-number" style="font-size:18px;">—</div><div class="stat-label">حالة الاتصال</div></div>
+        </div>
+
+        <div class="info-card fade-in rounded-[28px] p-6 sm:p-8">
+          <div class="mb-5">
+            <h3 class="font-extrabold" style="color:#f9f5e9; font-size:20px;">منحنى الحضور</h3>
+            <p class="mt-1" style="color:#c5d2df; font-size:14px;">عدد المتصلين المسجَّل تلقائياً.</p>
+          </div>
+          <div class="chart-wrap"><canvas id="chart"></canvas></div>
+          <p id="chart-empty" class="text-center mt-4" style="color:#c5d2df; font-size:14px;">لا توجد بيانات تاريخية بعد.</p>
+        </div>
+
+        <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="info-item fade-in"><p class="mb-2 font-bold" style="color:#e5bd70; font-size:13px; letter-spacing:.05em;">معرّف السيرفر</p><p dir="ltr" style="color:#f9f5e9; font-size:16px; font-weight:600;">1337795737798578198</p></div>
+          <div class="info-item fade-in"><p class="mb-2 font-bold" style="color:#e5bd70; font-size:13px; letter-spacing:.05em;">المالك</p><p dir="ltr" style="color:#f9f5e9; font-size:16px; font-weight:600;">@sayrouh</p></div>
+          <div class="info-item fade-in"><p class="mb-2 font-bold" style="color:#e5bd70; font-size:13px; letter-spacing:.05em;">تاريخ التأسيس</p><p style="color:#f9f5e9; font-size:16px; font-weight:600;">10 ديسمبر 2026</p></div>
+          <div class="info-item fade-in sm:col-span-2 lg:col-span-3">
+            <p class="mb-2 font-bold" style="color:#e5bd70; font-size:13px; letter-spacing:.05em;">رابط الدعوة</p>
+            <a id="widget-invite" target="_blank" rel="noopener noreferrer" style="color:#f2d394; text-decoration:underline; font-weight:600;">—</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="relative z-10 border-t border-amber-200/10">
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="font-bold" dir="ltr" style="color:#f9f5e9; font-size:16px; letter-spacing:.03em;">Auran kingdom</p>
+        <p class="mt-1" style="color:#b8c8da; font-size:14px;">نراك داخل السيرفر</p>
+      </div>
+      <nav class="flex flex-wrap gap-6">
+        <a class="transition hover:text-white" href="https://discord.gg/qfawHAgbeH" target="_blank" rel="noopener noreferrer" style="color:#c5d2df; font-size:15px; text-decoration:none; font-weight:500;">Discord</a>
+        <a class="transition hover:text-white" href="https://x.com/" target="_blank" rel="noopener noreferrer" style="color:#c5d2df; font-size:15px; text-decoration:none; font-weight:500;">X</a>
+        <a class="transition hover:text-white" href="#welcome" onclick="resetOnboarding()" style="color:#7fd0e8; font-size:14px; text-decoration:underline;">إعادة شاشة الترحيب</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+</section>
+
+<!-- Owner Crown -->
+<button id="owner-crown" class="owner-crown" aria-label="تعرف على المالك">
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+    <path d="M3 22 L6 9 L12 15 L16 5 L20 15 L26 9 L29 22 Z"/>
+    <rect x="4" y="23" width="24" height="2.5" rx="1"/>
+    <circle cx="16" cy="6" r="1.3" fill="#7fd0e8" stroke="#101b2b" stroke-width=".6"/>
+    <circle cx="6" cy="10" r="1" fill="#7fd0e8" stroke="#101b2b" stroke-width=".6"/>
+    <circle cx="26" cy="10" r="1" fill="#7fd0e8" stroke="#101b2b" stroke-width=".6"/>
+  </svg>
+</button>
+<div id="owner-tooltip" class="owner-tooltip" hidden>
+  للتعرف على الأونر <a id="owner-site-link" href="#" target="_blank" rel="noopener">زر الموقع</a>
+</div>
+
+<!-- Survey Modal -->
+<div id="survey-modal" class="modal-overlay" hidden>
+  <div class="glass rounded-[24px] p-7 sm:p-9 w-full max-w-md">
+    <div class="text-center mb-6">
+      <div style="font-size:40px; margin-bottom:8px;">👑</div>
+      <h3 class="font-extrabold" style="color:#f9f5e9; font-size:23px;">مرحباً بك في المملكة</h3>
+      <p class="mt-2" style="color:#c5d2df; font-size:15px;">ما الذي جذبك إلينا؟</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      <button class="survey-btn" data-survey="anime" type="button"><span style="font-size:22px;">🎌</span><span>الأنمي والمانجا</span></button>
+      <button class="survey-btn" data-survey="community" type="button"><span style="font-size:22px;">🤝</span><span>الكوميونتي</span></button>
+      <button class="survey-btn" data-survey="events" type="button"><span style="font-size:22px;">🎉</span><span>الفعاليات</span></button>
+      <button class="survey-btn" data-survey="other" type="button"><span style="font-size:22px;">✨</span><span>شيء آخر</span></button>
+    </div>
+    <button id="survey-skip" type="button" style="margin-top:20px; width:100%; color:#c5d2df; background:none; border:none; cursor:pointer; text-decoration:underline; font-family:Tajawal,sans-serif; font-size:14px;">تخطّي والدخول مباشرة</button>
+  </div>
+</div>
+
+<script>
+/* ============ Config ============ */
+const WIDGET_URL = 'https://discord.com/api/guilds/1337795737798578198/widget.json';
+const SURVEY_INVITES = {
+  anime: 'https://discord.gg/qfawHAgbeH',
+  community: 'https://discord.gg/qfawHAgbeH',
+  events: 'https://discord.gg/qfawHAgbeH',
+  other: 'https://discord.gg/qfawHAgbeH'
+};
+const MAIN_INVITE = 'https://discord.gg/qfawHAgbeH';
+const ONBOARD_KEY = 'auran_onboarded';
+
+/* ============ ضع رابط صفحة المالك هنا ============ */
+const OWNER_SITE_URL = '#'; // ← استبدل هذا برابط صفحة المالك لاحقاً
+
+/* ============ Guide Markdown Content ============ */
+const GUIDE_DATA = {
+  rules: `## 🏠 قواعد السيرفر العامة
+> 🛡️ يرجى قراءة جميع القواعد بعناية؛ فجهلك بها لا يعفيك من العقوبات.
+> ⚠️ قد يؤدي انتهاك أي بند إلى تحذير أو كتم الصوت أو حظر دائم.
+
+### 🔥 1. الرسائل المزعجة (Spam)
+يُمنع تكرار الرسائل أو الرموز أو الإشارات بشكل مزعج أو غير ضروري.
+
+### 🤝 2. الاحترام
+احترم جميع الأعضاء وتجنب الهجوم اللفظي أو الاستفزاز أو إثارة النزاعات.
+
+### 📢 3. الإعلانات والترويج
+يُمنع الترويج للخوادم أو الحسابات أو المنتجات دون إذن الإدارة.
+
+### 🚫 4. المحتوى غير اللائق (NSFW & Toxicity)
+يُمنع نشر أي محتوى يخالف الآداب العامة أو يتضمن سلوكًا مسيئًا أو سامًا.
+
+### 🔒 5. الخصوصية
+احترم خصوصية الأعضاء ولا تنشر معلوماتهم الشخصية أو تسجل محادثاتهم دون إذن.
+
+### 💬 6. المواضيع الحساسة
+يُمنع إثارة المواضيع الجدلية التي تسبب الخلاف أو الفوضى، ويُسمح بها ما دامت لا تزعج الآخرين.`,
+
+  rooms: `## 🗺️ دليل القنوات الأساسية
+هذه هي الرومات الأساسية في **Auran Kingdom** ، أما بقية القنوات فهي إما مخصّصة لفئات ورتب معينة أو مغلقة/مؤقتة.
+
+* **الأخبار العامة** : #‧₊˚📣⠆server-ledger
+* **الإعلانات الحصرية** : #‧₊˚📯⠆helard
+* **الملتقى العام** : #‧₊˚💬⠆main-arena
+
+* **الألعاب** : #‧₊˚🎳⠆games
+* **الأوامر** : #‧₊˚💻⠆commands
+* **غرفة مشاركة الصور والملفات** : #‧₊˚🌺⠆media
+
+* **قناة التجمع والفعاليات** : #‧₊˚🔥⠆hang-out
+* **الفويس العام** : #‧₊˚🔊⠆general-vc
+* **قناة الدعم** : #‧₊˚🎫⠆support
+
+* **الاقتراحات** : #‧₊˚🎟️⠆suggestions`,
+
+  partners: `## الشراكة 🤝
+
+يتشرف سيرفر **أوران** بعقد شراكة مع سيرفركم، بهدف تبادل الاعضاء والتعاون بين اونرات السيرفرين.
+
+> وقبل ذلك يجب مراجعة هذه القوانين والالتزام بها:
+
+* 🛡️ **الاحترام:** أن يكون سيرفركم محترماً لقبول الترويج له عندنا.
+* 👥 **عدد الأعضاء:** أن يضم سيرفركم أكثر من 100 عضو حقيقي.
+* 📥 **التبادل:** شرط دخول 5 أعضاء إلى سيرفرنا.
+* ⚠️ **الالتزام:** حذف رسالة شراكتنا أو عدم الالتزام بالقوانين يلغي الشراكة مباشرة.
+
+للاطلاع على رسالة البارتنر، توجه لمركز الدعم #‧₊˚🎫⠆support .`
+};
+
+/* ============ Discord Markdown Parser ============ */
+function escHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function inlineMd(s) {
+  // Bold first (so **...** doesn't get mis-processed as italic)
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // Italic (single *)
+  s = s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  // Underline
+  s = s.replace(/__(.+?)__/g, '<u>$1</u>');
+  // Strikethrough
+  s = s.replace(/~~(.+?)~~/g, '<del>$1</del>');
+  // Inline code
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Links [text](url)
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  // Channel mentions: # preceded by space/start, followed by non-space chars
+  s = s.replace(/(^|\s)#([^\s]+)/g, (m, p1, p2) => {
+    const clean = p2.replace(/[.,،؛!?]+$/, '');
+    const trailing = p2.slice(clean.length);
+    return p1 + '<span class="channel-mention">#' + clean + '</span>' + trailing;
+  });
+  return s;
+}
+
+function renderDiscordMarkdown(text) {
+  const lines = text.split('\n');
+  const out = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // Blockquote (consecutive > lines merged)
+    if (line.startsWith('>')) {
+      const quoteLines = [];
+      while (i < lines.length && lines[i].startsWith('>')) {
+        quoteLines.push(escHtml(lines[i].replace(/^>\s?/, '')));
+        i++;
+      }
+      out.push('<blockquote class="md-quote">' + inlineMd(quoteLines.join('<br>')) + '</blockquote>');
+      continue;
+    }
+
+    // Headers (### before ## before #)
+    if (line.startsWith('### ')) {
+      out.push('<h4 class="md-h4">' + inlineMd(escHtml(line.slice(4))) + '</h4>');
+      i++; continue;
+    }
+    if (line.startsWith('## ')) {
+      out.push('<h3 class="md-h3">' + inlineMd(escHtml(line.slice(3))) + '</h3>');
+      i++; continue;
+    }
+    if (line.startsWith('# ')) {
+      out.push('<h2 class="md-h2">' + inlineMd(escHtml(line.slice(2))) + '</h2>');
+      i++; continue;
+    }
+
+    // List (- or * at start)
+    if (/^[-*]\s/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^[-*]\s/.test(lines[i])) {
+        items.push('<li>' + inlineMd(escHtml(lines[i].replace(/^[-*]\s/, ''))) + '</li>');
+        i++;
+      }
+      out.push('<ul class="md-list">' + items.join('') + '</ul>');
+      continue;
+    }
+
+    // Blank line
+    if (line.trim() === '') { i++; continue; }
+
+    // Regular paragraph
+    out.push('<p class="md-p">' + inlineMd(escHtml(line)) + '</p>');
+    i++;
+  }
+  return out.join('');
+}
+
+/* Render guide content on init */
+function renderGuide() {
+  const rules = document.getElementById('rules-content');
+  const rooms = document.getElementById('rooms-content');
+  const partners = document.getElementById('partners-content');
+  if (rules) rules.innerHTML = renderDiscordMarkdown(GUIDE_DATA.rules);
+  if (rooms) rooms.innerHTML = renderDiscordMarkdown(GUIDE_DATA.rooms);
+  if (partners) partners.innerHTML = renderDiscordMarkdown(GUIDE_DATA.partners);
+}
+
+/* ============ Utils ============ */
+const fetchJSON = async (url, fb = null) => {
+  try { const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return fb; return await r.json(); }
+  catch { return fb; }
+};
+const fmt = n => Number.isFinite(n) ? new Intl.NumberFormat('ar').format(n) : '—';
+
+/* ============ Onboarding ============ */
+function hasOnboarded() {
+  try { return localStorage.getItem(ONBOARD_KEY) === '1'; } catch { return false; }
+}
+function setOnboarded() {
+  try { localStorage.setItem(ONBOARD_KEY, '1'); } catch {}
+}
+function resetOnboarding() {
+  try { localStorage.removeItem(ONBOARD_KEY); } catch {}
+  showScreen('onboarding');
+  showCard(0);
+}
+function showScreen(name) {
+  document.querySelectorAll('[data-screen]').forEach(s => { s.hidden = s.dataset.screen !== name; });
+  window.scrollTo({ top: 0 });
+}
+function showCard(i) {
+  document.querySelectorAll('[data-card]').forEach(c => { c.hidden = +c.dataset.card !== i; });
+}
+function nextCard() { showCard(1); }
+function completeOnboarding() { setOnboarded(); location.hash = 'home'; }
+
+/* ============ Views ============ */
+function showView(name) {
+  document.querySelectorAll('[data-view]').forEach(v => { v.hidden = v.dataset.view !== name; });
+  document.querySelectorAll('.nav-link').forEach(a => {
+    const t = (a.getAttribute('href') || '').replace('#', '');
+    a.classList.toggle('nav-active', t === name);
+  });
+  window.scrollTo({ top: 0 });
+}
+
+/* ============ Router ============ */
+function router() {
+  const hash = location.hash.replace(/^#\/?/, '');
+
+  if (hash === 'welcome') {
+    showScreen('onboarding');
+    showCard(0);
+    return;
+  }
+
+  if (hash === 'home' || hash === 'guide' || hash === 'stats') {
+    showScreen('app');
+    showView(hash);
+    if (hash === 'stats') loadStats();
+    return;
+  }
+
+  // No valid hash — decide based on onboarding
+  if (hasOnboarded()) {
+    history.replaceState(null, '', '#home');
+    showScreen('app');
+    showView('home');
+  } else {
+    showScreen('onboarding');
+    showCard(0);
+  }
+}
+window.addEventListener('hashchange', router);
+
+/* ============ Stars ============ */
+(function generateStars() {
+  const field = document.getElementById('star-field');
+  const count = window.innerWidth < 768 ? 30 : 55;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 1 + Math.random() * 2.2;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.setProperty('--dur', (3 + Math.random() * 5) + 's');
+    s.style.setProperty('--delay', (Math.random() * 4) + 's');
+    s.style.setProperty('--op', (0.25 + Math.random() * 0.5).toFixed(2));
+    field.appendChild(s);
+  }
+})();
+
+/* ============ Progress bar ============ */
+const progressBar = document.getElementById('progress-bar');
+const topbar = document.getElementById('topbar');
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  const dh = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (dh > 0 ? (st / dh * 100) : 0) + '%';
+  if (topbar) {
+    if (st > 50) topbar.classList.add('scrolled'); else topbar.classList.remove('scrolled');
+  }
+}, { passive: true });
+
+/* ============ Fade-in observer ============ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+/* ============ Mobile menu ============ */
+const menuButton = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+function closeMenu() { mobileMenu.hidden = true; mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex'); }
+if (menuButton) {
+  menuButton.addEventListener('click', () => {
+    if (!mobileMenu.hidden) { closeMenu(); return; }
+    mobileMenu.hidden = false; mobileMenu.classList.remove('hidden'); mobileMenu.classList.add('flex');
+  });
+  mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', closeMenu));
+}
+
+/* ============ Survey ============ */
+const surveyModal = document.getElementById('survey-modal');
+document.querySelectorAll('.join-link').forEach(link => {
+  link.addEventListener('click', e => { e.preventDefault(); surveyModal.hidden = false; });
+});
+document.querySelectorAll('.survey-btn').forEach(btn => {
+  btn.addEventListener('click', () => { window.location.href = SURVEY_INVITES[btn.dataset.survey] || MAIN_INVITE; });
+});
+document.getElementById('survey-skip').addEventListener('click', () => { window.location.href = MAIN_INVITE; });
+surveyModal.addEventListener('click', e => { if (e.target === surveyModal) surveyModal.hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !surveyModal.hidden) surveyModal.hidden = true; });
+
+/* ============ Owner Crown Tooltip ============ */
+const ownerCrown = document.getElementById('owner-crown');
+const ownerTooltip = document.getElementById('owner-tooltip');
+const ownerSiteLink = document.getElementById('owner-site-link');
+
+if (ownerSiteLink && OWNER_SITE_URL && OWNER_SITE_URL !== '#') {
+  ownerSiteLink.href = OWNER_SITE_URL;
+}
+
+ownerCrown.addEventListener('click', e => {
+  e.stopPropagation();
+  ownerTooltip.hidden = !ownerTooltip.hidden;
+});
+
+document.addEventListener('click', e => {
+  if (ownerTooltip.hidden) return;
+  if (!e.target.closest('#owner-crown') && !e.target.closest('#owner-tooltip')) {
+    ownerTooltip.hidden = true;
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !ownerTooltip.hidden) ownerTooltip.hidden = true;
+});
+
+/* ============ Stats ============ */
+async function loadStats() {
+  const statusEl = document.getElementById('stat-status');
+  try {
+    const d = await fetchJSON(WIDGET_URL);
+    if (!d) throw new Error();
+    document.getElementById('stat-name').textContent = d.name || '—';
+    document.getElementById('stat-online').textContent = fmt(d.presence_count);
+    statusEl.textContent = 'متصل'; statusEl.style.color = '#8ce99a';
+    const inv = document.getElementById('widget-invite');
+    if (d.instant_invite && /^https:\/\/(discord\.gg|discord\.com\/invite)\//.test(d.instant_invite)) {
+      inv.href = d.instant_invite;
+      inv.textContent = d.instant_invite;
+    } else {
+      inv.textContent = 'غير متاح';
+    }
+  } catch {
+    statusEl.textContent = 'تعذّر'; statusEl.style.color = '#ff8787';
+    document.getElementById('stat-name').textContent = '—';
+    document.getElementById('stat-online').textContent = '—';
+    document.getElementById('widget-invite').textContent = 'غير متاح';
+  }
+  loadChart();
+}
+
+let chartInstance = null;
+async function ensureChart() {
+  if (window.Chart) return;
+  if (window.__chartPromise) return window.__chartPromise;
+  window.__chartPromise = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
+    s.onload = res; s.onerror = rej; document.head.appendChild(s);
+  });
+  return window.__chartPromise;
+}
+
+async function loadChart() {
+  const history = await fetchJSON('history.json', []);
+  const empty = document.getElementById('chart-empty');
+  const canvas = document.getElementById('chart');
+  if (!Array.isArray(history) || !history.length) {
+    empty.style.display = 'block'; canvas.style.display = 'none'; return;
+  }
+  empty.style.display = 'none'; canvas.style.display = 'block';
+  try {
+    await ensureChart();
+    const ctx = canvas.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 0, 340);
+    g.addColorStop(0, 'rgba(229,189,112,.45)');
+    g.addColorStop(0.5, 'rgba(127,208,232,.15)');
+    g.addColorStop(1, 'rgba(127,208,232,.02)');
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: history.map(p => p.date),
+        datasets: [{
+          label: 'المتصلون',
+          data: history.map(p => p.count),
+          borderColor: '#e5bd70',
+          backgroundColor: g,
+          borderWidth: 2.5,
+          pointBackgroundColor: '#c8e8f8',
+          pointBorderColor: '#071323',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { intersect: false, mode: 'index' },
+        plugins: {
+          legend: { display: false },
+          tooltip: { backgroundColor: '#0c1d33', borderColor: '#e5bd70', borderWidth: 1, titleColor: '#f2d394', bodyColor: '#f9f5e9', padding: 12, cornerRadius: 10, titleFont: { family: 'Tajawal', size: 14, weight: '700' }, bodyFont: { family: 'Tajawal', size: 13 } }
+        },
+        scales: {
+          x: { ticks: { color: '#c5d2df', font: { family: 'Tajawal', size: 11 }, maxRotation: 0, autoSkipPadding: 20 }, grid: { color: 'rgba(229,189,112,.08)', drawBorder: false } },
+          y: { beginAtZero: true, ticks: { color: '#c5d2df', font: { family: 'Tajawal', size: 11 }, precision: 0, padding: 8 }, grid: { color: 'rgba(229,189,112,.08)', drawBorder: false } }
+        }
+      }
+    });
+  } catch (e) { console.error('Chart error:', e); }
+}
+
+/* ============ Init ============ */
+renderGuide();
+router();
+if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
